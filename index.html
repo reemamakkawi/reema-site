@@ -109,6 +109,10 @@ body:not(.more) [data-v="more"], body.more [data-v="main"]{display:none!importan
 .prog .meta span{background:var(--cream);border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700;color:var(--primary)}
 .prog .new{position:absolute;top:16px;inset-inline-end:16px;background:var(--accent);color:#fff;font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:999px}
 .prog .new.soon{background:var(--gold)}
+.cprice{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid var(--gold);border-radius:18px;padding:14px 18px;margin:0 0 22px;box-shadow:var(--shadow);max-width:460px}
+.cprice .pr{flex-shrink:0;font-family:'El Messiri',sans-serif;color:var(--accent);line-height:1}.cprice .pr b{font-size:2.2rem}.cprice .pr small{font-size:.9rem;color:var(--muted)}
+.prices-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:-10px 0 34px}.prices-row .cprice{margin:0;flex:1 1 300px}
+.cprice div b{display:block;color:var(--primary-dark)}.cprice div span{color:var(--muted);font-size:.92rem}
 .prog .btn{justify-content:center;padding:11px 18px;font-size:.95rem}
 .note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:24px}
 
@@ -360,6 +364,7 @@ body.panel-open{overflow:hidden}
       <p data-th="c_text">جلسة خاصة أونلاين نناقش فيها ما يشغلك، ونضع معاً خطوات عملية تناسب أسرتك — بسرية تامة.</p>
       <h3 class="sub-h" style="margin-top:20px" data-t="how_title">كيف تتم الاستشارة؟</h3>
       <ol class="steps" id="steps"></ol>
+      <div class="cprice"><span class="pr"><b>300</b> <small data-t="sar">ر.س</small></span><div><b data-t="cp_title">الجلسة أونلاين — مدتها ساعة</b><span data-t="cp_text">وتشمل 3 جلسات متابعة مجانية</span></div></div>
       <a class="btn btn-primary wa" data-msg="msg_consult" data-t="cta_consult">احجزي استشارة</a>
     </div>
     <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1684894059566-25ca8b8007bd?w=900&q=75&auto=format&fit=crop" alt=""></div>
@@ -384,6 +389,10 @@ body.panel-open{overflow:hidden}
       <span class="eyebrow" data-t="prog_eyebrow">البرامج التدريبية</span>
       <h2 data-t="prog_title">برامج عملية لأسرةٍ أكثر استقراراً وتفاهماً</h2>
       <p data-th="prog_text">برامج قدّمتُها لجمعيات ومؤسسات عديدة، وأصبحت متاحة الآن أونلاين للأمهات والآباء أينما كانوا. <br><b>🗣️ جميع الدورات والجلسات تُقدَّم باللغة العربية.</b></p>
+    </div>
+    <div class="prices-row">
+      <div class="cprice"><span class="pr"><b>200</b> <small data-t="sar">ر.س</small></span><div><b data-t="pp1_title">الدورة — لقاء واحد (ساعتان)</b><span data-t="pp_per">أونلاين عبر زوم</span></div></div>
+      <div class="cprice"><span class="pr"><b>300</b> <small data-t="sar">ر.س</small></span><div><b data-t="pp2_title">البرنامج — لمدة 3 ساعات</b><span data-t="pp_per">أونلاين عبر زوم</span></div></div>
     </div>
     <div class="grid3 lim" id="progGrid" data-max="6"></div>
     <div class="center" style="margin-top:22px"><button class="btn btn-ghost toggle" data-for="progGrid" data-t="show_progs">عرض كل البرامج</button></div>
@@ -806,6 +815,9 @@ Object.assign(T_EXTRA.es,{more_btn:"Ver mi trayectoria completa →",nav_more:"M
 Object.assign(T_EXTRA.ar,{hero_text:"استشارات أسرية ودورات تدريبية أونلاين باللغة العربية — للخلافات الزوجية، وتربية الأبناء، والمراهقة — بخبرة أكثر من 15 عاماً، لكل أسرة عربية أينما كانت.",cta_book_wa:"💬 احجزي استشارتك عبر واتساب",cta_courses:"📚 تصفّحي الدورات",hub_title:"كيف أقدر أساعدك؟",hub_sub:"اختاري ما تحتاجينه — كل قسم يفتح لوحده.",swipe_hint:"↔ اسحبي لقراءة المزيد",close:"✕ رجوع"});
 Object.assign(T_EXTRA.en,{hero_text:"Online family counseling and training courses in Arabic — for marital conflict, parenting and adolescence — backed by 15+ years of experience, for every Arab family wherever they are.",cta_book_wa:"💬 Book a session on WhatsApp",cta_courses:"📚 Browse courses",hub_title:"How can I help you?",hub_sub:"Pick what you need — each section opens on its own.",swipe_hint:"↔ Swipe to read more",close:"✕ Back"});
 Object.assign(T_EXTRA.es,{hero_text:"Consejería familiar y cursos de formación en línea, en árabe — para conflictos de pareja, crianza y adolescencia — con más de 15 años de experiencia, para toda familia árabe esté donde esté.",cta_book_wa:"💬 Reserva por WhatsApp",cta_courses:"📚 Ver cursos",hub_title:"¿Cómo puedo ayudarte?",hub_sub:"Elige lo que necesitas — cada sección se abre por separado.",swipe_hint:"↔ Desliza para leer más",close:"✕ Volver"});
+Object.assign(T_EXTRA.ar,{cp_title:"الجلسة أونلاين — مدتها ساعة",cp_text:"وتشمل 3 جلسات متابعة مجانية (نصف ساعة لكل جلسة)",pp1_title:"الدورة — لقاء واحد (ساعتان)",pp2_title:"البرنامج — لمدة 3 ساعات",pp_per:"أونلاين عبر زوم",prog_note:"📅 المواعيد تُرسل عند التسجيل عبر واتساب."});
+Object.assign(T_EXTRA.en,{cp_title:"Online session — one hour",cp_text:"Includes 3 free follow-up sessions (30 minutes each)",pp1_title:"Course — one session (2 hours)",pp2_title:"Program — 3 hours",pp_per:"Online on Zoom",prog_note:"📅 Dates are shared when you register via WhatsApp."});
+Object.assign(T_EXTRA.es,{cp_title:"Sesión en línea — una hora",cp_text:"Incluye 3 sesiones de seguimiento gratuitas (30 minutos cada una)",pp1_title:"Curso — un encuentro (2 horas)",pp2_title:"Programa — 3 horas",pp_per:"En línea por Zoom",prog_note:"📅 Las fechas se envían al inscribirte por WhatsApp."});
 Object.assign(T_EXTRA.ar,{soon_badge:"قريباً",notify_me:"سجّلي اهتمامك"});Object.assign(T_EXTRA.en,{soon_badge:"Coming soon",notify_me:"Register your interest"});Object.assign(T_EXTRA.es,{soon_badge:"Próximamente",notify_me:"Registra tu interés"});
 for (const k in T_EXTRA) Object.assign(T[k], T_EXTRA[k]);
 /* Hub tiles: each opens its section (panel). Add or reorder here. */
