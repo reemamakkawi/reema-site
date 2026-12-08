@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ريما مكاوي | مستشارة أسرية</title>
+<meta name="description" content="برامج تدريبية واستشارات أسرية أونلاين مع ريما مكاوي — مستشارة أسرية بخبرة أكثر من 15 عاماً.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#8a6a4f; --primary-dark:#6b503a; --accent:#a8774a; --accent-dark:#8e6038;
+  --blush:#f3e9dc; --cream:#fcf8f2; --sage:#f1e8db; --gold:#c9a24b;
+  --ink:#3b2f25; --muted:#7a6a5c; --white:#fff;
+  --radius:20px; --shadow:0 12px 32px rgba(107,80,58,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--ink);line-height:1.8;overflow-x:hidden}
+h1,h2,h3,.brand strong{font-family:'El Messiri','Tajawal',sans-serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.container{width:min(1140px,100% - 32px);margin-inline:auto}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(251,247,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(138,106,79,.1)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:50px;height:50px;flex-shrink:0}
+.brand strong{display:block;font-size:1.3rem;color:var(--primary-dark);line-height:1.2}
+.brand span{font-size:.8rem;color:var(--accent);font-weight:700}
+.menu{display:flex;gap:22px;font-weight:500}
+.menu a:hover{color:var(--accent)}
+.actions{display:flex;align-items:center;gap:8px}
+.langs{display:flex;background:var(--white);border:1px solid rgba(138,106,79,.18);border-radius:999px;padding:3px}
+.langs button{border:0;background:transparent;border-radius:999px;padding:5px 10px;font-weight:700;font-size:.82rem;color:var(--muted)}
+.langs button.active{background:var(--primary);color:#fff}
+.burger{display:none;border:1px solid rgba(138,106,79,.18);background:#fff;border-radius:999px;padding:6px 12px;font-size:1.1rem}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 26px;font-weight:700;font-size:1rem;transition:.2s}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 22px rgba(168,119,74,.35)}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.btn-ghost{border:2px solid var(--primary);color:var(--primary)}
+.btn-ghost:hover{background:var(--primary);color:#fff}
+.btn-light{background:#fff;color:var(--primary-dark)}
+
+/* Hero */
+.hero{padding:60px 0 70px;background:radial-gradient(circle at 85% 20%,var(--blush),transparent 45%),radial-gradient(circle at 10% 90%,var(--sage),transparent 40%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.pill{display:inline-block;background:var(--sage);color:var(--primary-dark);font-weight:700;font-size:.9rem;padding:6px 16px;border-radius:999px;margin-bottom:16px}
+.hero h1{font-size:clamp(2.1rem,4.8vw,3.5rem);line-height:1.3;color:var(--primary-dark);margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:1.12rem;color:var(--muted);max-width:560px;margin-bottom:26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:30px;margin-top:34px;flex-wrap:wrap}
+.stats strong{display:block;font-family:'El Messiri',sans-serif;font-size:1.9rem;color:var(--primary)}
+.stats span{font-size:.9rem;color:var(--muted)}
+.hero-photo{position:relative}
+.hero-photo .frame{border-radius:220px 220px 26px 26px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px rgba(107,80,58,.22);border:6px solid #fff}
+.hero-photo img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(1.1);transform:scale(1.7);transform-origin:58% 72%} /* zoom in on the family */
+.float-card{position:absolute;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:10px}
+.float-card .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem}
+.fc1{bottom:-18px;inset-inline-start:-24px}.fc1 .ic{background:var(--sage)}
+.fc2{top:40px;inset-inline-end:-18px}.fc2 .ic{background:var(--blush)}
+
+/* Sections */
+section{padding:80px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 44px}
+.eyebrow{color:var(--accent);font-weight:800;font-size:.95rem;letter-spacing:.3px}
+.sec-head h2{font-size:clamp(1.7rem,3.2vw,2.4rem);color:var(--primary-dark);margin:6px 0 10px;line-height:1.35}
+.sec-head p{color:var(--muted)}
+
+/* About */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about-text p{color:var(--muted);margin-bottom:14px;font-size:1.05rem}
+.about-text h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--primary-dark);margin:6px 0 14px}
+.creds{display:grid;gap:10px;margin-top:10px}
+.cred{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border-radius:14px;padding:12px 14px}
+.cred .ic{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:var(--sage);display:grid;place-items:center}
+.cred b{display:block;color:var(--primary-dark);font-size:.98rem}
+.cred span{font-size:.85rem;color:var(--muted)}
+.timeline{position:relative;padding-inline-start:26px}
+.timeline::before{content:"";position:absolute;inset-inline-start:8px;top:6px;bottom:6px;width:2px;background:var(--sage)}
+.tl{position:relative;margin-bottom:18px}
+.tl::before{content:"";position:absolute;inset-inline-start:-24px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--blush)}
+.tl .yr{font-weight:800;color:var(--accent);font-size:.85rem}
+.tl b{display:block;color:var(--primary-dark)}
+.tl span{font-size:.9rem;color:var(--muted)}
+.sub-h{font-size:1.2rem;color:var(--primary-dark);margin:0 0 16px;font-family:'El Messiri',sans-serif}
+.impact{background:var(--cream);border-radius:20px;padding:22px 24px 8px;border-inline-start:5px solid var(--accent)}
+/* Two views: main page and "more" page (index.html?more) */
+body:not(.more) [data-v="more"], body.more [data-v="main"]{display:none!important}
+.lim:not(.showall) > :nth-child(n+7){display:none}
+#quotes.lim:not(.showall) > :nth-child(n+4){display:none}
+
+/* Programs */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prog{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;position:relative;border-top:5px solid var(--primary)}
+.prog:nth-child(3n+2){border-top-color:var(--accent)}
+.prog:nth-child(3n+3){border-top-color:var(--gold)}
+.prog .emoji{font-size:1.8rem}
+.prog h3{font-size:1.25rem;color:var(--primary-dark);line-height:1.4}
+.prog p{color:var(--muted);font-size:.95rem;flex:1}
+.prog .meta{display:flex;flex-wrap:wrap;gap:6px}
+.prog .meta span{background:var(--cream);border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700;color:var(--primary)}
+.prog .new{position:absolute;top:16px;inset-inline-end:16px;background:var(--accent);color:#fff;font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:999px}
+.prog .new.soon{background:var(--gold)}
+.prog .btn{justify-content:center;padding:11px 18px;font-size:.95rem}
+.note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:24px}
+
+/* Split sections */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.split .photo{border-radius:28px;overflow:hidden;aspect-ratio:5/4;box-shadow:var(--shadow)}
+.split .photo img{width:100%;height:100%;object-fit:cover}
+.split h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--primary-dark);margin:6px 0 12px;line-height:1.35}
+.split p{color:var(--muted);margin-bottom:14px}
+.checks{list-style:none;display:grid;gap:8px;margin:14px 0 22px}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks li::before{content:"✓";flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--sage);color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:3px}
+.consult{background:linear-gradient(180deg,var(--sage),var(--cream))}
+.steps{list-style:none;display:grid;gap:12px;margin:6px 0 24px}.steps li{display:flex;gap:12px;align-items:flex-start}.steps .n{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}.steps b{display:block;color:var(--primary-dark)}.steps span{font-size:.92rem;color:var(--muted)}
+.ctypes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.ctype{background:#fff;border-radius:18px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}.ctype.hl{border:2px solid var(--accent)}.ctype .emoji{font-size:1.7rem}.ctype h4{font-family:"El Messiri",sans-serif;font-size:1.15rem;color:var(--primary-dark)}.ctype .slogan{align-self:flex-start;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;border-radius:999px;padding:3px 12px}.ctype p{color:var(--muted);font-size:.93rem;flex:1}.ctype .btn{justify-content:center;padding:10px 18px;font-size:.95rem}
+.arts{display:grid;gap:18px;max-width:820px;margin:0 auto}.art{background:#fff;border-radius:22px;padding:26px 28px;box-shadow:var(--shadow);border-inline-start:5px solid var(--accent)}.art .emoji{font-size:1.6rem}.art h3{font-size:1.4rem;color:var(--primary-dark);margin:6px 0 8px}.art .ex{color:var(--muted)}.art summary{list-style:none;cursor:pointer;display:inline-flex;margin-top:14px;font-weight:800;color:var(--accent);border:2px solid var(--accent);border-radius:999px;padding:8px 20px}.art summary::-webkit-details-marker{display:none}.art details[open] summary{display:none}.abody{margin-top:16px;line-height:2;color:var(--ink)}.abody p{margin-bottom:12px}.abody h4{font-family:"El Messiri",sans-serif;color:var(--primary-dark);font-size:1.15rem;margin:18px 0 8px}.abody ul{margin:0 0 12px;padding-inline-start:22px}.abody li{margin-bottom:6px}.abody .end{font-weight:800;color:var(--accent);font-size:1.15rem}.abody .sign{color:var(--muted);font-size:.9rem}.abody .note{background:var(--cream);border-radius:12px;padding:8px 12px;font-size:.88rem;color:var(--muted)}
+.pact{margin-top:40px;background:#fff;border:2px solid var(--gold);border-radius:28px;padding:36px;text-align:center;box-shadow:var(--shadow)}.pact h3{font-size:clamp(1.5rem,3vw,2rem);color:var(--primary-dark);margin:4px 0 10px}.pact>p{color:var(--muted);max-width:720px;margin:0 auto 24px}.pact-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}.pstep{background:var(--cream);border-radius:16px;padding:18px 14px}.pstep .n{width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:800}.pstep b{display:block;color:var(--primary-dark)}.pstep span{font-size:.88rem;color:var(--muted)}
+@media (max-width:960px){.pact-steps{grid-template-columns:1fr 1fr}}@media (max-width:600px){.pact{padding:24px 18px}.pact-steps{grid-template-columns:1fr}}
+@media (max-width:960px){.ctypes{grid-template-columns:1fr 1fr}}@media (max-width:600px){.ctypes{grid-template-columns:1fr}}
+.abroad{background:var(--primary-dark);color:#f3ebe0}
+.abroad h2{color:#fff}.abroad p{color:#e8dccd}.abroad .eyebrow{color:#e8c9a0}
+.ab-badge{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:5px 14px;font-size:.88rem;font-weight:700;margin-bottom:12px}.prices{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px;margin:0 auto 8px}.price{border:2px solid var(--sage);border-radius:18px;padding:18px;text-align:center}.price.hl{border-color:var(--accent)}.price span{display:block;font-weight:800;color:var(--primary)}.price b{display:block;font-family:'El Messiri',sans-serif;font-size:2rem;color:var(--primary-dark);line-height:1.4}.price b small{font-size:.85rem;color:var(--muted)}.price em{font-style:normal;font-size:.85rem;color:var(--muted)}.abroad .checks li::before{background:rgba(255,255,255,.12);color:#e8c9a0}
+
+/* Organizations */
+.orgs-box{background:#fff;border-radius:28px;padding:40px;box-shadow:var(--shadow)}
+.org-types{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 30px}
+.org-type{background:var(--cream);border-radius:16px;padding:18px;text-align:center}
+.org-type .emoji{font-size:1.7rem}
+.org-type b{display:block;color:var(--primary-dark);margin-top:6px}
+.org-type span{font-size:.85rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 28px}
+.chips span{background:var(--sage);color:var(--primary-dark);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:700}
+.center{text-align:center}
+
+/* Awards */
+.awards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.award{background:#fff;border-radius:var(--radius);padding:24px 18px;text-align:center;box-shadow:var(--shadow)}
+.award .medal{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,#f3d27a,var(--gold));display:grid;place-items:center;font-size:1.6rem;box-shadow:0 8px 18px rgba(201,162,75,.35)}
+.award b{display:block;color:var(--primary-dark);line-height:1.5}
+.award span{font-size:.85rem;color:var(--muted)}
+.members{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.members span{border:1px dashed var(--primary);color:var(--primary);border-radius:999px;padding:6px 16px;font-size:.9rem;font-weight:700}
+
+/* Soon */
+.soon{background:linear-gradient(120deg,var(--accent),#c99a6b);color:#fff;border-radius:28px;padding:36px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.soon h3{font-size:1.6rem}
+.soon p{opacity:.92}
+
+/* Contact / footer */
+.contact{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:760px;margin:0 auto}
+.contact > :last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:min(100%,371px)}
+.c-card{background:#fff;border-radius:var(--radius);padding:26px;text-align:center;box-shadow:var(--shadow);transition:.2s}
+.c-card:hover{transform:translateY(-4px)}
+.c-card .ic{width:56px;height:56px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem}
+.c-card b{display:block;color:var(--primary-dark);font-size:1.1rem}
+.c-card span{color:var(--muted);direction:ltr;display:inline-block}
+footer{background:var(--primary-dark);color:#e8dccd;padding:36px 0 22px;margin-top:40px;text-align:center}
+footer .brand{justify-content:center;margin-bottom:10px}
+footer .brand strong{color:#fff}
+footer small{display:block;margin-top:8px;opacity:.7;font-size:.8rem}
+
+/* WhatsApp float */
+.wa-float{position:fixed;bottom:22px;inset-inline-start:22px;z-index:95;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;border-radius:999px;padding:10px 16px 10px 12px;font-weight:800;box-shadow:0 10px 25px rgba(37,211,102,.45)}
+.wa-float svg{width:28px;height:28px}
+
+.tours{background:#fff}.office{text-align:center;margin:16px auto 0;font-weight:800;color:var(--primary);background:var(--sage);border-radius:999px;padding:8px 18px;width:fit-content;max-width:100%}.office-ft{color:#fff;font-weight:700;margin-bottom:4px} /* Gallery */
+.field{background:#fff}
+.gallery{columns:3 260px;column-gap:16px}
+.gitem{break-inside:avoid;margin:0 0 16px;border-radius:18px;overflow:hidden;position:relative;cursor:zoom-in;box-shadow:var(--shadow);background:var(--sage)}
+.gitem img{width:100%;height:auto;transition:.4s}
+.gitem:hover img{transform:scale(1.04)}
+.gitem figcaption{position:absolute;inset-inline:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(107,80,58,.88));color:#fff;font-weight:700;font-size:.9rem;line-height:1.5}
+.gitem .tag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(255,255,255,.92);color:var(--primary-dark);font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:999px}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(40,30,22,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:12px}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:100%;max-height:80vh;border-radius:14px}
+.lightbox p{color:#fff;font-weight:700;text-align:center;max-width:700px}
+.lightbox button{position:absolute;top:14px;inset-inline-end:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:1.6rem}
+/* Testimonials */
+.testi{background:linear-gradient(180deg,var(--cream),var(--blush))}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quote{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);position:relative}
+.quote::before{content:"\201D";position:absolute;top:-6px;inset-inline-end:18px;font-family:'El Messiri',serif;font-size:4.5rem;color:var(--blush);line-height:1}
+.quote p{color:var(--ink);font-size:1.02rem;position:relative}
+.quote span{display:block;margin-top:10px;color:var(--accent);font-weight:700;font-size:.85rem}
+/* Testimonials side by side (swipe) */
+.testi .quotes{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:thin}
+.testi .quote{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start}
+.swipe-hint{text-align:center;color:var(--muted);font-size:.85rem;margin-top:4px}
+@media (max-width:960px){.testi .quote{flex-basis:calc((100% - 18px)/2)}}
+@media (max-width:600px){.testi .quote{flex-basis:84%}}
+/* Hub tiles */
+.hub{padding:50px 0 30px}
+.hub-title{text-align:center;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--primary-dark)}
+.hub-sub{text-align:center;color:var(--muted);margin:2px 0 26px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{background:#fff;border-radius:20px;padding:22px 14px;text-align:center;box-shadow:var(--shadow);transition:.2s;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tile:hover{transform:translateY(-4px);border-color:var(--accent)}
+.tile .ic{width:60px;height:60px;border-radius:18px;background:var(--sage);display:grid;place-items:center;font-size:1.8rem;margin-bottom:6px}
+.tile:nth-child(even) .ic{background:var(--blush)}
+.tile b{color:var(--primary-dark);font-size:1.05rem;line-height:1.4}
+.tile span{color:var(--muted);font-size:.85rem;line-height:1.5}
+.tile.hl{border-color:var(--accent)}
+@media (max-width:960px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.tiles{gap:12px}.tile{padding:16px 10px}.tile .ic{width:50px;height:50px;font-size:1.5rem}.tile b{font-size:.98rem}}
+/* Panels: a section opens on its own over the page, with a back button */
+body:not(.more) .panel:not(.open){display:none}
+body:not(.more) .panel.open{position:fixed;inset:0;z-index:90;overflow-y:auto;padding:0 0 70px;-webkit-overflow-scrolling:touch}
+body:not(.more) .panel.open:not(.consult):not(.abroad):not(.about):not(.field){background:var(--cream)}
+.panel-bar{display:none}
+body:not(.more) .panel.open .panel-bar{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;align-items:center;gap:10px;background:rgba(251,247,242,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(138,106,79,.12);padding:10px 16px;margin-bottom:34px}
+.panel-bar b{color:var(--primary-dark);font-family:'El Messiri',sans-serif;font-size:1.1rem}
+.panel-bar button{border:0;background:var(--primary);color:#fff;border-radius:999px;padding:8px 18px;font-weight:800;font-size:.95rem}
+body.panel-open{overflow:hidden}
+/* Volunteering */
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.vitem{background:#fff;border-radius:16px;padding:18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start}
+.vitem .emoji{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--sage);display:grid;place-items:center;font-size:1.3rem}
+.vitem p{font-size:.92rem;color:var(--ink);line-height:1.6}
+.video{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.video iframe,.video video{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.video h3{padding:14px 16px;font-size:1.05rem;color:var(--primary-dark)}
+@media (max-width:960px){.quotes{grid-template-columns:1fr 1fr}.vgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.quotes,.vgrid{grid-template-columns:1fr}}
+/* Responsive */
+@media (max-width:960px){
+  .hero-grid,.about-grid,.split{grid-template-columns:1fr}
+  .hero-photo{max-width:420px;margin:0 auto;order:-1}
+  .grid3{grid-template-columns:1fr 1fr}
+  .org-types,.awards{grid-template-columns:1fr 1fr}
+  .menu{display:none;position:absolute;top:100%;inset-inline:0;background:var(--cream);flex-direction:column;padding:16px;gap:12px;border-bottom:1px solid #e5e5e5}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .split.rev .photo{order:-1}
+}
+@media (max-width:600px){
+  .grid3,.contact{grid-template-columns:1fr}
+  .brand span{display:none}
+  .fc1{inset-inline-start:-6px}.fc2{inset-inline-end:-6px}
+  .orgs-box{padding:24px}
+  .soon{padding:26px}
+  .wa-float .lbl{display:none}.wa-float{padding:12px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:24px}
+  .hero{padding:30px 0 40px}
+  .hero-photo{max-width:250px;order:1}
+  .float-card{display:none}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="47" fill="#f3e9dc" stroke="#d9c3a5" stroke-width="2"/>
+    <circle cx="50" cy="50" r="41" fill="none" stroke="#c9a24b" stroke-width="1.2" opacity=".7"/>
+    <!-- house roof -->
+    <path d="M26 46 L50 26 L74 46" fill="none" stroke="#8a6a4f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- heart -->
+    <path d="M50 74 C36 64 30 57 30 50 C30 44 35 40 40 40 C44 40 48 43 50 47 C52 43 56 40 60 40 C65 40 70 44 70 50 C70 57 64 64 50 74Z" fill="#b8875a"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="brand">
+      <svg><use href="#logo"/></svg>
+      <div><strong data-t="name">ريما مكاوي</strong><span data-t="title_short">مستشارة أسرية</span></div>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#about" data-t="nav_about">نبذة عن المستشارة</a>
+      <a href="#programs" data-t="nav_programs">البرامج</a>
+      <a href="#consult" data-t="nav_consult">الاستشارات</a>
+      <a href="#articles" data-t="nav_articles">مقالات</a><a href="#orgs" data-t="nav_orgs">للجهات</a><a href="?more" data-t="nav_more">المزيد عنّي</a>
+      <a href="#contact" data-t="nav_contact">تواصل</a>
+    </nav>
+    <div class="actions">
+      <div class="langs" id="langs">
+        <button data-l="ar" class="active">ع</button><button data-l="en">EN</button><button data-l="es">ES</button>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home" data-v="main">
+  <div class="container hero-grid">
+    <div>
+      <span class="pill" data-t="hero_pill">🌿 مستشارة أسرية</span>
+      <h1 data-th="hero_title">ميثاقٌ أسريٌّ <em>متوازن</em></h1>
+      <p class="lead" data-t="hero_text">برامج تدريبية واستشارات أسرية أونلاين، بخبرة أكثر من 15 عاماً في العمل الاجتماعي والإرشاد الأسري — لكل أسرة عربية أينما كانت.</p>
+      <div class="cta">
+        <a class="btn btn-primary wa" data-msg="msg_consult" data-t="cta_book_wa">💬 احجزي استشارتك عبر واتساب</a>
+        <a href="#programs" class="btn btn-ghost" data-t="cta_courses">📚 تصفّحي الدورات</a>
+      </div>
+      <div class="stats">
+        <div><strong>+15</strong><span data-t="stat1">سنة خبرة</span></div>
+        <div><strong>+650</strong><span data-t="stat5">استشارة أسرية</span></div>
+        <div><strong>+5,000</strong><span data-t="stat6">متدرب ومتدربة</span></div>
+        <div><strong>+200</strong><span data-t="stat7">أسرة استفادت</span></div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="frame"><img src="https://images.unsplash.com/photo-1597056161974-458b172dac56?w=1200&q=80&auto=format&fit=crop" alt="" fetchpriority="high"></div>
+      <div class="float-card fc1"><span class="ic">💻</span><span data-t="fc1">جلسات أونلاين عبر زوم باللغة العربية</span></div>
+      <div class="float-card fc2"><span class="ic">🔒</span><span data-t="fc2">سرية تامة</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HUB: one icon per section; each section opens on its own (panel) -->
+<section class="hub" id="hub" data-v="main">
+  <div class="container">
+    <h2 class="hub-title" data-t="hub_title">كيف أقدر أساعدك؟</h2>
+    <p class="hub-sub" data-t="hub_sub">اختاري ما تحتاجينه — كل قسم يفتح لوحده.</p>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about panel" id="about" data-v="main">
+  <div class="container about-grid">
+    <div class="about-text">
+      <span class="eyebrow" data-t="about_eyebrow">نبذة عن المستشارة</span>
+      <h2 data-t="about_title">أهلاً، أنا ريما مكاوي</h2>
+      <p data-t="about_p1">مستشارة أسرية، أقدّم الاستشارات الأسرية وأعمل في المجال الريادي الاجتماعي منذ عام 2008.</p>
+      <p data-t="about_p2">عملتُ مع مركز الحماية الأسري، وقدّمتُ الاستشارات في جمعية مودة للحد من الطلاق. واليوم يتركّز عملي على البرامج الأسرية والدورات والاستشارات.</p>
+      <p data-t="about_p3">قدّمتُ العديد من البرامج والدورات داخل مدن المملكة وفي بعض دول العالم، منها جلسات حوارية مع الطلبة المبتعثين في الولايات المتحدة الأمريكية — تحديداً مدينة سان دييغو، ودورات لدكاترة وطلبة جامعة في مدينة كانو بنيجيريا (أفريقيا). واليوم أقدّمها أونلاين لتصل لكل أسرة عربية — في الوطن أو في الغربة.</p>
+      <a class="btn btn-ghost" href="?more" data-t="more_btn">مسيرتي كاملة ←</a>
+    </div>
+    <div>
+      <div class="impact">
+        <h3 class="sub-h" data-t="imp_title">تحدياتٌ واجهتها مع الأسر… وتجاوزناها معاً</h3>
+        <ul class="checks"><li data-t="imp1"></li><li data-t="imp2"></li><li data-t="imp3"></li><li data-t="imp4"></li><li data-t="imp5"></li></ul>
+      </div>
+      <h3 class="sub-h" style="margin-top:26px" data-t="creds_title">المؤهلات والاعتمادات</h3>
+      <div class="creds" id="creds"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTATIONS -->
+<section class="consult panel" id="consult" data-v="main">
+  <div class="container split">
+    <div>
+      <span class="eyebrow" data-t="c_eyebrow">الاستشارات الأسرية الفردية</span>
+      <h2 data-t="c_title">مساحة آمنة تتحدثين فيها بحرية</h2>
+      <p data-th="c_text">جلسة خاصة أونلاين نناقش فيها ما يشغلك، ونضع معاً خطوات عملية تناسب أسرتك — بسرية تامة.</p>
+      <h3 class="sub-h" style="margin-top:20px" data-t="how_title">كيف تتم الاستشارة؟</h3>
+      <ol class="steps" id="steps"></ol>
+      <a class="btn btn-primary wa" data-msg="msg_consult" data-t="cta_consult">احجزي استشارة</a>
+    </div>
+    <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1684894059566-25ca8b8007bd?w=900&q=75&auto=format&fit=crop" alt=""></div>
+  </div>
+  <div class="container">
+    <h3 class="sub-h center" style="margin:50px 0 20px;font-size:1.5rem" data-t="ct_types_title">اختاري نوع الاستشارة</h3>
+    <div class="ctypes" id="cTypes"></div>
+    <div class="pact">
+      <span class="eyebrow" data-t="pact_eyebrow">برنامج متكامل</span>
+      <h3 data-t="pact_title">برنامج الميثاق الأسري</h3>
+      <p data-t="pact_text"></p>
+      <div class="pact-steps" id="pactSteps"></div>
+      <a class="btn btn-primary wa" data-msg="msg_pact" data-t="pact_btn">اسألي عن البرنامج</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="panel" id="programs" data-v="main">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" data-t="prog_eyebrow">البرامج التدريبية</span>
+      <h2 data-t="prog_title">برامج عملية لأسرةٍ أكثر استقراراً وتفاهماً</h2>
+      <p data-th="prog_text">برامج قدّمتُها لجمعيات ومؤسسات عديدة، وأصبحت متاحة الآن أونلاين للأمهات والآباء أينما كانوا. <br><b>🗣️ جميع الدورات والجلسات تُقدَّم باللغة العربية.</b></p>
+    </div>
+    <div class="grid3 lim" id="progGrid" data-max="6"></div>
+    <div class="center" style="margin-top:22px"><button class="btn btn-ghost toggle" data-for="progGrid" data-t="show_progs">عرض كل البرامج</button></div>
+    <p class="note" data-t="prog_note">📅 المواعيد والرسوم تُرسل عند التسجيل عبر واتساب.</p>
+    <div class="soon" style="margin-top:34px">
+      <div><h3 data-t="soon_title">قريباً: دورات مسجّلة وكتيّبات للأسرة 📚</h3><p data-t="soon_text">تعلّمي في الوقت الذي يناسبك. تواصلي معي ليصلك الخبر أولاً.</p></div>
+      <a class="btn btn-light wa" data-msg="msg_soon" data-t="soon_btn">أخبريني عند الإطلاق</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABROAD -->
+<section class="abroad panel" id="abroad" data-v="main">
+  <div class="container split rev">
+    <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1770982400265-8f53cf5c8d3c?w=900&q=75&auto=format&fit=crop" alt=""></div>
+    <div>
+      <span class="eyebrow" data-t="ab_eyebrow">للأسر العربية في الغربة</span>
+      <h2 data-t="ab_title">بعيدون عن الوطن… قريبون من بعض</h2>
+      <span class="ab-badge" data-t="ab_badge"></span><p data-t="ab_text">أعيش حالياً خارج المملكة، وأعرف عن قرب تحديات الأسرة العربية في الغربة. جلساتي وبرامجي أونلاين وتناسب فرق التوقيت.</p>
+      <ul class="checks" id="abList"></ul>
+      <a class="btn btn-light wa" data-msg="msg_abroad" data-t="ab_btn">تواصلي معي</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi" id="testi" data-v="main">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" data-t="t_eyebrow">قالوا عن دوراتي</span>
+      <h2 data-t="t_title">كلمات أعتز بها</h2>
+      <p data-t="t_text">رسائل حقيقية من مشاركين وجهات تعاونتُ معها — نُقلت كما وصلتني.</p>
+    </div>
+    <div class="quotes" id="quotes"></div>
+    <p class="swipe-hint" data-t="swipe_hint">↔ اسحبي لقراءة المزيد</p>
+  </div>
+</section>
+
+<!-- ARTICLES (add new ones to the ARTICLES list in the script) -->
+<section class="articles panel" id="articles" data-v="main">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" data-t="ar_eyebrow">مقالات ونصائح</span>
+      <h2 data-t="ar_title">كلمات تضيء طريق الأسرة</h2>
+      <p data-t="ar_text">مقالات قصيرة أكتبها من خبرتي مع الأسر.</p>
+    </div>
+    <div class="arts" id="arts"></div>
+  </div>
+</section>
+
+<!-- FIELD GALLERY -->
+<section class="field panel" id="field">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" data-t="g_eyebrow">من الميدان</span>
+      <h2 data-t="g_title">لحظات من دوراتي ولقاءاتي</h2>
+      <p data-t="g_text">من المملكة إلى نيجيريا وأمريكا — صور حقيقية من برامج قدّمتُها ولقاءات شاركتُ فيها.</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+    <div class="center" style="margin-top:10px" data-v="main"><a class="btn btn-ghost" href="?more#field" data-t="g_more">شاهدي كل الصور والشهادات ←</a></div>
+  </div>
+</section>
+
+<!-- ORGANIZATIONS -->
+<section class="panel" id="orgs" data-v="main">
+  <div class="container">
+    <div class="orgs-box">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="eyebrow" data-t="o_eyebrow">للجمعيات والمدارس والمؤسسات</span>
+        <h2 data-t="o_title">برامج تدريبية مصمّمة لجهتكم</h2>
+        <p data-t="o_text">أصمّم وأقدّم برامج وورش عمل للمستفيدين والموظفين — حضورياً أو أونلاين. قدّمتُ في أغلب مدن المملكة بالتعاقد مع جهات عديدة، وفي نيجيريا وأمريكا. وأقدّم ورشي بأسلوب التيسير التفاعلي (منهجية FIRST): يشارك فيها الحضور ويطبّقون، وليست محاضرات تلقينية.</p>
+      </div>
+      <div class="org-types" id="oTypes"></div><div class="prices"><div class="price"><span data-t="pr_online">أونلاين</span><b><small data-t="from">يبدأ من</small> 500 <small data-t="sar">ر.س</small></b><em data-t="pr_per">للدورة</em></div><div class="price hl"><span data-t="pr_inperson">حضوري</span><b><small data-t="from">يبدأ من</small> 3,500 <small data-t="sar">ر.س</small></b><em data-t="pr_per2">للدورة — في أي مدينة بالمملكة</em></div></div><p class="note" style="margin:0 0 30px" data-t="pr_note">السعر النهائي حسب مدة البرنامج وعدد المشاركين.</p>
+      <h3 class="sub-h center" data-t="o_prev">جهات قدّمتُ فيها دورات ومحاضرات</h3>
+      <div class="chips" id="oChips"></div>
+      <div class="center">
+        <a class="btn btn-primary wa" data-msg="msg_org" data-t="o_btn">اطلبوا عرضاً تدريبياً</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MORE PAGE HEAD (shown only on index.html?more) -->
+<section class="about" id="journey" data-v="more">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" data-t="more_eyebrow">المزيد عنّي</span>
+      <h2 data-t="more_title">مسيرتي كاملة</h2>
+      <a class="btn btn-ghost" href="./" data-t="back_btn">→ العودة للصفحة الرئيسية</a>
+    </div>
+    <div class="about-grid">
+      <div>
+        <h3 class="sub-h" data-t="creds_title">المؤهلات والاعتمادات</h3>
+        <div class="creds" id="credsAll"></div>
+      </div>
+      <div>
+        <h3 class="sub-h" data-t="exp_title">محطات من خبرتي</h3>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section style="padding-top:20px" id="awardsSec" data-v="more">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" data-t="aw_eyebrow">جوائز وتكريم</span>
+      <h2 data-t="aw_title">ثقة وتقدير على مدى السنوات</h2>
+    </div>
+    <div class="awards" id="awards"></div>
+    <div class="members" id="members"></div>
+  </div>
+</section>
+
+<!-- VOLUNTEERING -->
+<section class="volun" id="volunteer" data-v="more">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" data-t="v_eyebrow">العمل التطوعي</span>
+      <h2 data-t="v_title">العطاء جزء من رسالتي</h2>
+      <p data-t="v_text">إلى جانب عملي المهني، أؤمن بأن التطوع يصنع الفرق في حياة الأسر والمجتمع.</p>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+  </div>
+</section>
+
+<!-- VIDEOS (appears automatically when VIDEOS has items) -->
+<section id="videos" hidden data-v="more">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" data-t="vd_eyebrow">مقاطع إثرائية</span>
+      <h2 data-t="vd_title">نصائح قصيرة لأسرة أكثر تفاهماً</h2>
+    </div>
+    <div class="grid3" id="vidGrid"></div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" hidden><button aria-label="Close">×</button><img alt=""><p></p></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" data-t="ct_eyebrow">تواصل</span>
+      <h2 data-t="ct_title">يسعدني تواصلكِ</h2>
+    </div>
+    <div class="contact">
+      <a class="c-card wa" data-msg="msg_hello"><div class="ic" style="background:#dcf7e6">💬</div><b data-t="ct_wa">واتساب</b><span>0550516065</span></a>
+      <a class="c-card" href="mailto:remiee.1402@gmail.com"><div class="ic" style="background:var(--blush)">✉️</div><b data-t="ct_mail">البريد الإلكتروني</b><span>remiee.1402@gmail.com</span></a><a class="c-card" href="https://www.snapchat.com/add/rymlfl251587" target="_blank" rel="noopener"><div class="ic" style="background:#fff9b0">👻</div><b data-t="ct_snap">سناب شات — نصائح أسرية</b><span>rymlfl251587</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="brand"><svg><use href="#logo"/></svg><div><strong data-t="name">ريما مكاوي</strong></div></div>
+    <div data-t="ft">© 2026 ريما مكاوي — جميع الحقوق محفوظة.</div>
+    <div style="margin-top:10px;display:flex;gap:16px;justify-content:center"><a href="https://www.snapchat.com/add/rymlfl251587" target="_blank" rel="noopener">👻 Snapchat</a></div><small>Photos: Unsplash</small>
+  </div>
+</footer>
+
+<a class="wa-float wa" data-msg="msg_hello" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.7-5.6C5.1 10 10 5.3 16 5.3S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg>
+  <span class="lbl" data-t="ct_wa">واتساب</span>
+</a>
+
+<script>
+const WA = "966550516065";
+
+/* ---------- Content (ar / en / es) ---------- */
+const CREDS = [
+  {ic:"🎓",ar:["بكالوريوس خدمة اجتماعية","جامعة الأميرة نورة بنت عبدالرحمن"],en:["BA in Social Work","Princess Nourah bint Abdulrahman University"],es:["Licenciatura en Trabajo Social","Universidad Princesa Nourah bint Abdulrahman"]},
+  {ic:"📜",ar:["دبلوم الإرشاد الأسري","جامعة الإمام — بتقدير ممتاز"],en:["Diploma in Family Counseling","Imam University — with Excellence"],es:["Diplomado en Orientación Familiar","Universidad Imam — con Excelencia"]},
+  {ic:"🏛️",ar:["برنامج تأهيل ممارسي الإرشاد الأسري","معتمد من وزارة الموارد البشرية والتنمية الاجتماعية — 2023"],en:["Family Counseling Practitioner Program","Accredited by the Ministry of Human Resources & Social Development — 2023"],es:["Programa de Práctica en Orientación Familiar","Acreditado por el Ministerio de Recursos Humanos y Desarrollo Social — 2023"]},
+  {ic:"💞",ar:["مستشارة اجتماعية وأسرية — جمعية مودة للحد من الطلاق","تقديم الاستشارات و10 جلسات اجتماعية للمستفيدات — 2016–2017"],en:["Social & Family Counselor — Mawaddah Association (Divorce Reduction)","Counseling and 10 social sessions for beneficiaries — 2016–2017"],es:["Consejera social y familiar — Asociación Mawaddah (reducción del divorcio)","Consejería y 10 sesiones sociales para beneficiarias — 2016–2017"]},
+  {ic:"🎤",ar:["مدربة معتمدة (إعداد وتدريب المدربين)","معتمد من المؤسسة العامة للتدريب التقني والمهني"],en:["Certified Trainer (Training of Trainers)","Accredited by the Technical and Vocational Training Corporation"],es:["Formadora Certificada (Formación de Formadores)","Acreditado por la Corporación de Formación Técnica y Profesional"]},
+  {ic:"✅",ar:["شهادة مزاولة الاستشارات الاجتماعية","1434هـ"],en:["Social Counseling Practice Certificate","2013"],es:["Certificado de Práctica en Consejería Social","2013"]},
+  {ic:"🏡",ar:["البرنامج المتكامل لإعداد وتأهيل المستشار الأسري","لجنة التنمية الاجتماعية الأهلية بعرقة — 25 ساعة تدريبية"],en:["Comprehensive Family Counselor Preparation Program","Irqah Social Development Committee — 25 training hours"],es:["Programa integral de formación de consejeros familiares","Comité de Desarrollo Social de Irqah — 25 horas"]},{ic:"💡",ar:["الاستثمار الاجتماعي في القطاع غير الربحي","معهد خبراء التطوير للتدريب (DEVEX) — 2023"],en:["Social Investment in the Non-Profit Sector","DEVEX Development Experts Institute — 2023"],es:["Inversión social en el sector sin fines de lucro","Instituto DEVEX — 2023"]},{ic:"📊",ar:["البرنامج الدولي للتدريب في تقييم التنمية","المدرسة الوطنية للإدارة العامة ENAP (كندا) ومركز الأثر — 60 ساعة تدريبية، 2022"],en:["International Program for Development Evaluation Training","ENAP (École nationale d'administration publique, Canada) & Impact Center — 60 hours, 2022"],es:["Programa Internacional de Formación en Evaluación del Desarrollo","ENAP (Canadá) y Centro Impact — 60 horas, 2022"]},{ic:"🤝",ar:["مستشارة «إدامة» لتأسيس وحدات التطوع","برنامج تأهيل مستشاري إدامة — مركز التميز لتطوير المؤسسات غير الربحية بجامعة الملك فهد للبترول والمعادن، 2019"],en:["\"Edamah\" Consultant for Founding Volunteer Units","Edamah consultant qualification — Center of Excellence for Non-Profit Organizations, KFUPM, 2019"],es:["Consultora \"Edamah\" para unidades de voluntariado","Programa de habilitación — Centro de Excelencia para ONG, Universidad KFUPM, 2019"]},{ic:"🏛️",ar:["ريادة الأعمال الاجتماعية — برنامج «بناء القدرات»","مؤسسة الملك خالد — 5 أيام تدريبية، 2018"],en:["Social Entrepreneurship — \"Capacity Building\" program","King Khalid Foundation — 5 training days, 2018"],es:["Emprendimiento social — programa \"Desarrollo de capacidades\"","Fundación Rey Khalid — 5 días de formación, 2018"]},{ic:"⭐",ar:["مشروع «ركين» لتنمية قيادات العمل الاجتماعي","مركز الملك سلمان الاجتماعي — 2018"],en:["\"Rakeen\" Social-Sector Leadership Program","King Salman Social Center — 2018"],es:["Programa de liderazgo social \"Rakeen\"","Centro Social Rey Salman — 2018"]},{ic:"🌍",ar:["أخصائي الريادة المجتمعية — البرنامج الاحترافي","جمعية نماء للتنمية المجتمعية بالشراكة مع اليونيسف ومتطوعي الأمم المتحدة والهلال الأحمر — عمّان، الأردن 2017 (42 ساعة)"],en:["Social Entrepreneurship Specialist — Professional Program","Namaa Community Development Society with UNICEF, UN Volunteers & the Red Crescent — Amman, Jordan 2017 (42 hours)"],es:["Especialista en Emprendimiento Social — Programa Profesional","Sociedad Namaa con UNICEF, Voluntarios ONU y la Media Luna Roja — Amán, Jordania 2017 (42 horas)"]}
+];
+const TIMELINE = [
+  {y:"2008 – 2010",ar:["أخصائية اجتماعية","تقديم الاستشارات والدعم الأسري للأسر في ظروف صعبة"],en:["Social Worker","Counseling and family support for families facing difficult circumstances"],es:["Trabajadora social","Consejería y apoyo familiar a familias en circunstancias difíciles"]},
+  {y:"2012",ar:["جمعية بنيان","الإشراف على برنامج الرعاية الطبية المنزلية"],en:["Bunyan Charity","Supervising the home medical care program"],es:["Asociación Bunyan","Supervisión del programa de atención médica domiciliaria"]},
+  {y:"2015",ar:["جمعية الفصام","باحثة اجتماعية متعاونة"],en:["Schizophrenia Association","Collaborating social researcher"],es:["Asociación de Esquizofrenia","Investigadora social colaboradora"]},
+  {y:"2016 – 2017",ar:["جمعية مودة للحد من الطلاق","تقديم الاستشارات الاجتماعية والأسرية، و10 جلسات اجتماعية للمستفيدات"],en:["Mawaddah Association (Divorce Reduction)","Social & family counseling"],es:["Asociación Mawaddah (reducción del divorcio)","Consejería social y familiar"]},
+  {y:"2017",ar:["مشروع نمذجة مراكز التنمية الاجتماعية — وزارة العمل والتنمية الاجتماعية","مستشارة تدقيق مع مركز مكين: 240 ساعة عمل وزيارة 5 مراكز (عفيف، الأفلاج، جازان، القوز، برحرح)"],en:["Social Development Centers Modeling Project — Ministry of Labor & Social Development","Audit consultant with Mackeen: 240 work hours, 5 centers visited (Afif, Al-Aflaj, Jazan, Al-Qouz, Barhrah)"],es:["Proyecto de modelado de centros de desarrollo social — Ministerio de Trabajo y Desarrollo Social","Consultora auditora con Mackeen: 240 horas de trabajo, 5 centros visitados"]},
+  {y:"2021 – 2022",ar:["برنامج «نمو» (شركة غدن) وبرنامج «صُنّاع»","مدرّبة لمركز التطوع الصحي 2021، وميسّرة في صناعة المبادرات الشبابية 2022"],en:["\"Numu\" (Ghadan) & \"Sunna'a\" programs","Trainer for the Health Volunteering Center 2021; facilitator for youth initiatives 2022"],es:["Programas \"Numu\" (Ghadan) y \"Sunna'a\"","Formadora del Centro de Voluntariado en Salud 2021; facilitadora de iniciativas juveniles 2022"]},
+  {y:"2023",ar:["مركز الحماية الأسري","العمل في حماية الأسرة ودعمها"],en:["Family Protection Center","Family protection and support"],es:["Centro de Protección Familiar","Protección y apoyo familiar"]},{y:"2024",ar:["الشركة الوطنية للتربية والتعليم","ورشة «الذكاء الاجتماعي» لمعلمات وإداريات المجمعات التعليمية (8 ساعات)"],en:["National Company for Learning & Education","\"Social Intelligence\" workshop for teachers and administrative staff (8 hours)"],es:["Compañía Nacional de Aprendizaje y Educación","Taller \"Inteligencia social\" para docentes y personal administrativo (8 horas)"]},{y:"2025",ar:["جمعية حماية الأسرة الأهلية بجدة","دورتا «صوت الطفل في الأسرة» و«التربية الإيجابية» عبر زوم"],en:["Family Protection Association, Jeddah","\"The Child's Voice in the Family\" and \"Positive Parenting\" courses on Zoom"],es:["Asociación de Protección Familiar, Yeda","Cursos \"La voz del niño en la familia\" y \"Crianza positiva\" por Zoom"]}
+];
+const PROGRAMS = [{e:"🧠",k:"socialiq",ar:["الذكاء الاجتماعي في بيئة العمل","مهارات فهم الآخرين وبناء علاقات عمل إيجابية والتواصل المؤثر — ورشة قدّمتُها لمعلمات وإداريات الشركة الوطنية للتربية والتعليم.","للمعلمين والموظفين والفرق"],en:["Social Intelligence at Work","Understanding others, building positive work relationships and communicating with impact — a workshop I delivered to teachers and staff at the National Company for Learning & Education.","Teachers, staff & teams"],es:["Inteligencia social en el trabajo","Comprender a los demás, construir relaciones laborales positivas y comunicar con impacto — taller impartido a docentes y personal de la Compañía Nacional de Aprendizaje y Educación.","Docentes, personal y equipos"]},{e:"🛡️",k:"bullying",n:1,ar:["التنمّر: الوقاية والتعامل","التعرّف على أشكال التنمّر وعلاماته، وكيف نحمي أبناءنا ونتعامل مع المتنمِّر والمتنمَّر عليه — برنامج قدّمتُه في عدة مدارس.","للمدارس: الطلاب والمعلمون وأولياء الأمور"],en:["Bullying: Prevention & Response","Recognizing the forms and signs of bullying, protecting our children, and working with both the child who bullies and the child who is bullied — a program I've delivered at several schools.","Schools: students, teachers & parents"],es:["Acoso escolar: prevención y respuesta","Reconocer las formas y señales del acoso, proteger a nuestros hijos y trabajar tanto con quien acosa como con quien lo sufre — un programa que he impartido en varias escuelas.","Escuelas: alumnos, docentes y familias"]},{e:"🤝",k:"volunteer",n:1,ar:["العمل التطوعي بأنواعه وأشكاله","أنواع التطوع وأشكاله: المدرسي والمجتمعي والصحي والتطوع بالمهارات، وكيف تؤسّس الجهة وحدتها التطوعية وتستقطب المتطوعين وتديرهم — بخبرة في تأسيس الوحدات التطوعية وفق المعيار الوطني «إدامة».","للجهات والمدارس والشباب والمتطوعين"],en:["Volunteering in All Its Types & Forms","School, community, health and skills-based volunteering, and how organizations found a volunteer unit, attract volunteers and manage them — drawing on experience founding volunteer units to the national \"Edamah\" standard.","Organizations, schools, youth & volunteers"],es:["El voluntariado en todos sus tipos y formas","Voluntariado escolar, comunitario, de salud y por habilidades, y cómo una organización crea su unidad de voluntariado, atrae voluntarios y los gestiona — con experiencia creando unidades según el estándar nacional \"Edamah\".","Organizaciones, escuelas, jóvenes y voluntarios"]},{e:"🧒",k:"childvoice",n:1,ar:["صوت الطفل في الأسرة","كيف نمنح الطفل أذناً تسمع، وقلباً يفهم، ومساحة آمنة يعبّر فيها عن نفسه ويقول: «هذا أنا».","للوالدين والمربين"],en:["The Child's Voice in the Family","How to give children an ear that listens, a heart that understands, and a safe space to say: \"This is me\".","Parents & educators"],es:["La voz del niño en la familia","Cómo dar al niño un oído que escucha, un corazón que comprende y un espacio seguro para decir: \"Este soy yo\".","Padres y educadores"]},{e:"☀️",k:"positive",ar:["التربية الإيجابية","أساليب تربوية تجمع بين الحزم واللطف، وتبني ثقة الطفل بنفسه، وتقلّل الصراع اليومي في البيت.","للوالدين"],en:["Positive Parenting","Parenting approaches that combine firmness and kindness, build children's confidence, and reduce daily conflict at home.","Parents"],es:["Crianza positiva","Enfoques que combinan firmeza y amabilidad, fortalecen la confianza del niño y reducen los conflictos diarios.","Padres"]},
+  {e:"🧑‍🎓",k:"teen",ar:["في بيتي مراهق","فهم مرحلة المراهقة، وبناء علاقة قائمة على الثقة، والتعامل مع العناد والانفعالات بدون صدام.","لآباء وأمهات المراهقين"],en:["There's a Teenager in My Home","Understand adolescence, build trust, and handle stubbornness and emotions without conflict.","Parents of teenagers"],es:["Hay un adolescente en casa","Comprender la adolescencia, construir confianza y manejar la terquedad y las emociones sin conflictos.","Padres de adolescentes"]},
+  {e:"💬",k:"dialogue",ar:["حوارنا مع أبنائنا","مهارات الحوار والإنصات التي تفتح قلوب الأبناء، وتجعل البيت مساحة آمنة للكلام.","للوالدين"],en:["Talking With Our Children","Dialogue and listening skills that open children's hearts and make home a safe place to talk.","Parents"],es:["Dialogando con nuestros hijos","Habilidades de diálogo y escucha que abren el corazón de los hijos.","Padres y madres"]},
+  {e:"🌱",k:"values",ar:["غرس القيم في أبنائنا","طرق عملية لغرس القيم والسلوك الإيجابي بالقدوة والمواقف اليومية.","للوالدين والمربين"],en:["Planting Values in Our Children","Practical ways to instill values and positive behavior through example and daily moments.","Parents & educators"],es:["Sembrando valores en nuestros hijos","Formas prácticas de inculcar valores y conducta positiva con el ejemplo diario.","Padres y educadores"]},
+  {e:"👧",k:"kids",ar:["مهارة التواصل مع الأطفال","كيف تتحدثين مع طفلك ليسمعك، وكيف تسمعينه ليتحدث إليكِ.","لأمهات وآباء الأطفال"],en:["Communicating With Children","How to talk so your child listens, and listen so your child talks.","Parents of young children"],es:["Comunicación con los niños","Cómo hablar para que tu hijo escuche, y escuchar para que hable.","Padres de niños pequeños"]},
+  {e:"🌉",k:"bridges",ar:["جسور بين الآباء والأبناء","أبرز المشكلات التي تؤثر على العلاقة بين الآباء والأبناء، وطرق علاجها خطوة بخطوة.","للأسرة كاملة"],en:["Bridges Between Parents & Children","The main issues that affect parent–child relationships, and how to solve them step by step.","The whole family"],es:["Puentes entre padres e hijos","Los principales problemas en la relación padres–hijos y cómo resolverlos paso a paso.","Toda la familia"]},
+  {e:"🏡",k:"couples",n:1,ar:["بيتٌ مستقر: الحوار وحل الخلافات بين الزوجين","مهارات التواصل الزوجي وإدارة الخلاف بهدوء، مستندة إلى خبرة في الإرشاد الأسري والحد من الطلاق.","للأزواج والمقبلين على الزواج"],en:["A Stable Home: Dialogue & Resolving Conflict for Couples","Marital communication and calm conflict management, drawing on experience in family counseling and divorce reduction.","Couples & the soon-to-be-married"],es:["Un hogar estable: diálogo y resolución de conflictos en pareja","Comunicación conyugal y manejo sereno de conflictos, con experiencia en orientación familiar.","Parejas y futuros matrimonios"]},{e:"✈️",k:"abroad",n:1,ar:["أسرتي في الغربة: التكيّف والاستقرار بعد السفر","كيف تتكيّف الأسرة مع حياتها الجديدة خارج الوطن، وتتجاوز ضغوط الغربة، وتحافظ على هويتها وتماسكها ولغة أبنائها.","للأسر المقيمة في الخارج والمبتعثين"],en:["Our Family Abroad: Adapting & Settling After the Move","How families adapt to their new life away from home, overcome the pressures of living abroad, and keep their identity, closeness and their children's Arabic.","Families living abroad & scholarship students"],es:["Nuestra familia en el extranjero: adaptarse y estabilizarse después de mudarse","Cómo la familia se adapta a su nueva vida fuera del país, supera las presiones y mantiene su identidad, su unión y el árabe de sus hijos.","Familias que viven fuera y estudiantes becados"]}
+];
+const C_LIST = {ar:["تربية الأبناء والتعامل مع السلوكيات","مشكلات المراهقة","الخلافات الزوجية وتحسين التواصل","التكيّف الأسري في الغربة"],en:["Parenting and handling behavior","Adolescence challenges","Marital conflict and better communication","Family adjustment abroad"],es:["Crianza y manejo de conductas","Retos de la adolescencia","Conflictos de pareja y mejor comunicación","Adaptación familiar en el extranjero"]};
+const AB_LIST = {ar:["التكيّف النفسي والأسري بعد السفر والاستقرار في بلد جديد","الحفاظ على الهوية والقيم واللغة العربية لدى الأبناء","التكيّف مع ثقافة جديدة وضغوط الدراسة والغربة","جلسات حوارية للطلبة المبتعثين وأسرهم","مواعيد مرنة تناسب فرق التوقيت"],en:["Emotional and family adjustment after moving to a new country","Preserving identity, values and Arabic language in children","Adapting to a new culture, study pressure and life abroad","Dialogue sessions for scholarship students and their families","Flexible times across time zones"],es:["Adaptación emocional y familiar después de mudarse a un nuevo país","Preservar la identidad, los valores y la lengua árabe en los hijos","Adaptarse a una nueva cultura, al estrés académico y a la vida fuera","Sesiones de diálogo para estudiantes becados y sus familias","Horarios flexibles según tu zona horaria"]};
+const O_TYPES = [
+  {e:"👨‍👩‍👧",ar:["برامج أسرية","للأمهات والآباء المستفيدين"],en:["Family programs","For parents and beneficiaries"],es:["Programas familiares","Para padres y beneficiarios"]},
+  {e:"🛡️",ar:["التنمّر في المدارس","للطلاب والمعلمين وأولياء الأمور"],en:["Bullying in schools","For students, teachers and parents"],es:["Acoso escolar","Para alumnos, docentes y familias"]},
+  {e:"💡",ar:["الريادة الاجتماعية وتقييم الأثر","صناعة المبادرات المجتمعية وقياس أثرها وتقييمها"],en:["Social entrepreneurship & impact evaluation","Building community initiatives and evaluating their impact"],es:["Emprendimiento social y evaluación de impacto","Creación de iniciativas comunitarias y evaluación de su impacto"]},
+  {e:"🤝",ar:["التطوع المدرسي والمجتمعي","تأسيس الوحدات التطوعية وفق معيار «إدامة»"],en:["School & community volunteering","Founding volunteer units to the \"Edamah\" standard"],es:["Voluntariado escolar y comunitario","Creación de unidades de voluntariado según el estándar \"Edamah\""]},
+  {e:"🩺",ar:["التطوع الصحي","تأهيل المتطوعين في المجال الصحي"],en:["Health volunteering","Preparing volunteers for the health sector"],es:["Voluntariado en salud","Formación de voluntarios para el sector salud"]},
+  {e:"🗣️",ar:["الحوار وتطوير الذات","مهارات الاتصال وتقدير الذات وصناعة النجاح"],en:["Dialogue & self-development","Communication, self-esteem and success skills"],es:["Diálogo y desarrollo personal","Comunicación, autoestima y habilidades para el éxito"]}
+];
+const O_CHIPS = {ar:["الشركة الوطنية للتربية والتعليم","مركز الملك سلمان الاجتماعي (مشروع ركين)","مدارس عدة (برنامج التنمّر)","الطلبة المبتعثون — سان دييغو، أمريكا","مدرسة العلوم العربية — كانو، نيجيريا","جمعية حماية الأسرة الأهلية بجدة","جمعية إنسان","جمعية مودة","جمعية بنيان","الإدارة العامة للشؤون الدينية بالقوات المسلحة","مؤسسة عبداللطيف التنموية","مؤسسة أريس الوقفية","جمعية بشرى بالأفلاج","الجمعية النسائية بالجموم","مركز دار الحكمة النسائية","جمعية الوقف"],
+  en:["National Company for Learning & Education","King Salman Social Center (Rakeen)","Several schools (bullying program)","Saudi scholarship students — San Diego, USA","School for Arabic Studies — Kano, Nigeria","Family Protection Association — Jeddah","Ensan Charity","Mawaddah Association","Bunyan Charity","Armed Forces General Directorate of Religious Affairs","Abdullatif Development Foundation","Arees Endowment Foundation","Bushra Association (Al-Aflaj)","Women's Association (Al-Jumum)","Dar Al-Hikmah Women's Center","Al-Waqf Association"]};
+const AWARDS = [
+  {e:"🥈",ar:["جائزة نماء المنورة","المركز الثاني — المشاريع الناشئة 2015"],en:["Nama Al-Munawwarah Award","2nd place — Startup projects 2015"],es:["Premio Nama Al-Munawwarah","2.º lugar — Proyectos emergentes 2015"]},
+  {e:"🥈",ar:["جائزة بناء للمشاريع المجتمعية","المركز الثاني — 2018"],en:["Bena'a Award for Community Projects","2nd place — 2018"],es:["Premio Bena'a a Proyectos Comunitarios","2.º lugar — 2018"]},
+  {e:"🏅",ar:["جائزة التطوع الأسري","جمعية وئام — المنطقة الشرقية 2019"],en:["Family Volunteering Award","Wi'am Association — Eastern Province 2019"],es:["Premio al Voluntariado Familiar","Asociación Wi'am — Provincia Oriental 2019"]},
+  {e:"⭐",ar:["لقب «قدوة»","مركز الأمير فيصل «لتكن قدوة»"],en:["\"Role Model\" title","Prince Faisal Center — \"Be a Role Model\""],es:["Título de \"Modelo a seguir\"","Centro Príncipe Faisal — \"Sé un ejemplo\""]}
+];
+const MEMBERS = {ar:["عضوة جمعية الأخصائيين الاجتماعيين","عضوة موقع المدربات السعوديات","برنامج إعداد قائد تطوعي معتمد — البورد العربي"],en:["Member, Social Workers Association","Member, Saudi Female Trainers network","Certified Volunteer Leader program — Arab Board"],es:["Miembro, Asociación de Trabajadores Sociales","Miembro, Red de Formadoras Saudíes","Programa de Líder de Voluntariado Certificado — Junta Árabe"]};
+
+/* ---------- Field photos (images folder) ---------- */
+const GALLERY = [
+  {src:"images/entrepreneur.jpg",tag:"🎬",ar:"ريما مكاوي — رائدة أعمال اجتماعية (لقاء مصوّر)",en:"Reema Makkawi — social entrepreneur (filmed interview)",es:"Reema Makkawi — emprendedora social (entrevista grabada)"},
+  {m:1,src:"images/tv.jpg",tag:"📺",ar:"لقاء تلفزيوني",en:"TV interview",es:"Entrevista televisiva"},
+  {src:"images/enap-evaluation.jpg",tag:"🎓",ar:"البرنامج الدولي للتدريب في تقييم التنمية — المدرسة الوطنية للإدارة العامة ENAP (كندا) ومركز الأثر 2022 (60 ساعة)",en:"International Program for Development Evaluation Training — ENAP (Canada) & Impact Center 2022 (60 hours)",es:"Programa Internacional de Evaluación del Desarrollo — ENAP (Canadá) y Centro Impact 2022 (60 horas)"},{src:"images/jordan-social-entrepreneurship.jpg",tag:"🌍",ar:"أخصائي الريادة المجتمعية — البرنامج الاحترافي بالشراكة مع اليونيسف ومتطوعي الأمم المتحدة، عمّان — الأردن 2017",en:"Social Entrepreneurship Specialist — professional program with UNICEF & UN Volunteers, Amman, Jordan 2017",es:"Especialista en Emprendimiento Social — programa con UNICEF y Voluntarios ONU, Amán, Jordania 2017"},{src:"images/volunteer-leader.jpg",tag:"🎖️",ar:"برنامج «إعداد قائد تطوعي معتمد» — البورد العربي للقيادة التطوعية 2022 (شهادة الحضور المتميز)",en:"\"Certified Volunteer Leader\" program — Arab Board for Volunteer Leadership 2022 (distinguished attendance)",es:"Programa \"Líder de voluntariado certificado\" — Junta Árabe de Liderazgo Voluntario 2022"},{src:"images/kkf-social-entrepreneurship.jpg",tag:"🏅",ar:"مؤسسة الملك خالد — ورشة «ريادة الأعمال الاجتماعية» ضمن برنامج «بناء القدرات» 2018",en:"King Khalid Foundation — \"Social Entrepreneurship\" workshop, Capacity Building program 2018",es:"Fundación Rey Khalid — taller \"Emprendimiento social\", programa de Desarrollo de capacidades 2018"},{src:"images/volunteer-unit-noreen.jpg",tag:"🤝",ar:"تأسيس الوحدة التطوعية لمجمع نورين النسائي وفق المعيار الوطني «إدامة» — بصفتي مستشارة إدامة",en:"Founding the volunteer unit of Noreen Women's Complex to the national \"Edamah\" standard — as an Edamah consultant",es:"Creación de la unidad de voluntariado del Complejo Femenino Noreen según el estándar nacional \"Edamah\" — como consultora Edamah"},{src:"images/mackeen-modeling.jpg",tag:"📄",ar:"شهادة خبرة — مستشارة في مشروع نمذجة مراكز التنمية الاجتماعية لصالح وزارة العمل والتنمية الاجتماعية 2017",en:"Experience certificate — consultant on the Social Development Centers Modeling Project for the Ministry of Labor & Social Development, 2017",es:"Certificado de experiencia — consultora en el proyecto de modelado de centros de desarrollo social, 2017"},{src:"images/nigeria-school.jpg",tag:"🌍",ar:"دورة في مدرسة العلوم العربية — كانو، نيجيريا",en:"Course at the School for Arabic Studies — Kano, Nigeria",es:"Curso en la Escuela de Estudios Árabes — Kano, Nigeria"},
+  {src:"images/rakeen.jpg",tag:"⭐",ar:"مشروع «ركين» لتنمية قيادات العمل الاجتماعي — مركز الملك سلمان الاجتماعي 2018",en:"\"Rakeen\" social-sector leadership program — King Salman Social Center 2018",es:"Programa de liderazgo social \"Rakeen\" — Centro Social Rey Salman 2018"},
+  {m:1,src:"images/bushra-poster.jpg",tag:"💻",ar:"أمسية «أبرز المشاكل التي تؤثر على العلاقة بين الآباء والأبناء» — الجمعية النسائية بالأفلاج عبر زوم",en:"Evening session on parent–child relationship issues — Women's Association, Al-Aflaj (Zoom)",es:"Sesión sobre la relación entre padres e hijos — Asociación de Mujeres de Al-Aflaj (Zoom)"},
+  {m:1,src:"images/mawadda.jpg",tag:"🏅",ar:"شكر من جمعية مودة للحد من الطلاق — 10 جلسات اجتماعية للمستفيدات 2017",en:"Thanks from Mawaddah Association (divorce reduction) — 10 social sessions for beneficiaries, 2017",es:"Agradecimiento de la Asociación Mawaddah — 10 sesiones sociales para beneficiarias, 2017"},
+  {src:"images/nigeria-lecture.jpg",tag:"🌍",ar:"محاضرة في نيجيريا",en:"Lecture in Nigeria",es:"Conferencia en Nigeria"},
+  {m:1,src:"images/cert-child-voice.jpg",tag:"🏅",ar:"شكر من جمعية حماية الأسرة الأهلية بجدة — دورة «صوت الطفل في الأسرة» 2025",en:"Thanks from the Family Protection Association, Jeddah — \"The Child's Voice in the Family\" 2025",es:"Agradecimiento de la Asociación de Protección Familiar, Yeda — \"La voz del niño en la familia\" 2025"},
+  {m:1,src:"images/bushra-consult.jpg",tag:"🏅",ar:"شكر من الجمعية النسائية بالأفلاج — أمسية «أهمية الاستشارة في حياتنا»",en:"Thanks from the Women's Association, Al-Aflaj — \"Why Counseling Matters in Our Lives\"",es:"Agradecimiento de la Asociación de Mujeres de Al-Aflaj — \"La importancia de la consejería\""},
+  
+  {m:1,src:"images/cert-positive-parenting.jpg",tag:"🏅",ar:"شكر من جمعية حماية الأسرة الأهلية بجدة — دورة «التربية الإيجابية» 2025",en:"Thanks from the Family Protection Association, Jeddah — \"Positive Parenting\" 2025",es:"Agradecimiento de la Asociación de Protección Familiar, Yeda — \"Crianza positiva\" 2025"}
+];
+const QUOTES = [{ar:["ما أعرف إيش أقول صراحة… ودّي أرجّع لك كمية السعادة اللي حسّيت فيها وأكثر. شكراً على كل شي، الله يسعدك ويوفقك 💕","إحدى المستفيدات — 2014"],en:["Honestly I don't know what to say… I wish I could give back all the happiness I felt, and more. Thank you for everything 💕","A beneficiary — 2014"],es:["De verdad no sé qué decir… Ojalá pudiera devolverte toda la felicidad que sentí, y más. Gracias por todo 💕","Una beneficiaria — 2014"]},{ar:["شخص متميز ومبدع ويضيف لي كثير، وحب كبير لليوم اللي عرفتك فيه 💗","إحدى المتابِعات"],en:["An outstanding, creative person who adds so much to my life — I'm so glad the day I met you 💗","A follower"],es:["Una persona excepcional y creativa que me aporta muchísimo 💗","Una seguidora"]},
+  {ar:["فخور جداً أني تشرفت بالتقديم بمعية المستشارة ريما: تحضير عميق، إعداد مسبق، تنوّع في الأنشطة. محظوظ المشروع بهكذا طاقات 👏","ميسّر شاركها التقديم — 2023"],en:["Very proud to have co-presented with counselor Reema: deep preparation, planning ahead, varied activities. The project is lucky to have such energy 👏","Co-facilitator — 2023"],es:["Muy orgulloso de haber presentado junto a la consejera Reema: preparación profunda, planificación previa y actividades variadas. ¡El proyecto tiene suerte de contar con ella! 👏","Co-facilitador — 2023"]},
+  {ar:["جداً استمتعت واستفدت جداً 🤍 … شكراً على المحاضرة القيّمة والرائعة.","مشاركات في لقاءات جمعية حماية الأسرة عبر زوم"],en:["I really enjoyed it and benefited so much 🤍 … Thank you for the valuable, wonderful lecture.","Participants, Family Protection Association sessions on Zoom"],es:["Lo disfruté muchísimo y aprendí mucho 🤍 … Gracias por la valiosa y maravillosa conferencia.","Participantes, sesiones de la Asociación de Protección Familiar por Zoom"]},
+  {ar:["ألف شكر للأستاذة ريما على ما بذلت وقدّمت واجتهدت، والله يجزاها خير على صبرها. شكراً من الأعماق.","مشارك في إحدى الدورات"],en:["A thousand thanks to Ms. Reema for all her effort and dedication, and for her patience with us. Thank you from the heart.","Course participant"],es:["Mil gracias a la Sra. Reema por todo su esfuerzo y dedicación, y por su paciencia. Gracias de corazón.","Participante de un curso"]},
+  {ar:["جزاكم الله عنا كل خير، ونخص بالشكر المدربة الأستاذة ريما وفقها الله، وبإذن الله نحقق الهدف المرجو.","مشارك في إحدى الدورات"],en:["May God reward you. Special thanks to our trainer, Ms. Reema — God willing we'll reach our goal.","Course participant"],es:["Que Dios les recompense. Un agradecimiento especial a nuestra formadora, la Sra. Reema.","Participante de un curso"]},
+  {ar:["الله يجزاك كل خير، ما قصّرتي معنا 🤍 اليوم أصداؤه جداً إيجابية مع الفريق.","جهة متعاونة"],en:["May God reward you — you gave us everything 🤍 Today the feedback from the team was very positive.","Partner organization"],es:["Que Dios te recompense, lo diste todo 🤍 Hoy la respuesta del equipo fue muy positiva.","Organización colaboradora"]}
+];
+const VOLUN = [
+  {e:"🌍",ar:"دورات ومحاضرات تطوعية لدكاترة وطلبة الجامعة في مدرسة العلوم العربية — كانو، نيجيريا",en:"Volunteer courses and lectures for university professors and students at the School for Arabic Studies — Kano, Nigeria",es:"Cursos y conferencias voluntarias para profesores y estudiantes universitarios en la Escuela de Estudios Árabes — Kano, Nigeria"},
+  {e:"🎖️",ar:"برنامج «إعداد قائد تطوعي معتمد» — البورد العربي للقيادة التطوعية (2021–2022) بشهادة الحضور المتميز",en:"\"Certified Volunteer Leader\" program — Arab Board for Volunteer Leadership (2021–2022), distinguished attendance",es:"Programa \"Líder de voluntariado certificado\" — Junta Árabe de Liderazgo Voluntario (2021–2022)"},
+  {e:"🧡",ar:"رائدة برنامج «واثقة» الاجتماعي الموجّه للأيتام، ومبادِرة بتنفيذه",en:"Founder and lead of \"Wathiqa\", a social program for orphans",es:"Fundadora y líder de \"Wathiqa\", programa social para huérfanos"},
+  {e:"🤝",ar:"مبادرة «تبنَّ يتيماً» وبرنامج Big Sister — صندوق الأمير سلطان لتنمية المرأة 2018",en:"\"Sponsor an Orphan\" initiative & Big Sister program — Prince Sultan Fund for Women's Development 2018",es:"Iniciativa \"Apadrina a un huérfano\" y programa Big Sister — Fondo Príncipe Sultan 2018"},
+  {e:"🏠",ar:"أعمال تطوعية مع دار التربية الاجتماعية — 2023",en:"Volunteer work with the Social Education Home — 2023",es:"Voluntariado en el Hogar de Educación Social — 2023"},
+  {e:"🌿",ar:"متطوعة في لجنة التنمية الاجتماعية",en:"Volunteer, Social Development Committee",es:"Voluntaria, Comité de Desarrollo Social"},
+  {e:"📘",ar:"مستشارة «إدامة»: تأسيس الوحدات التطوعية وفق المعيار الوطني، منها وحدة مجمع نورين النسائي، وبرنامج «رشيد» لمأسسة العمل التطوعي المدرسي 2022",en:"\"Edamah\" consultant: founding volunteer units to the national standard, including the Noreen Women's Complex unit, and the \"Rasheed\" school volunteering program 2022",es:"Consultora \"Edamah\": creación de unidades de voluntariado según el estándar nacional, incluida la del Complejo Femenino Noreen, y programa escolar \"Rasheed\" 2022"},
+  {e:"🏆",ar:"جائزة التطوع الأسري — جمعية وئام بالمنطقة الشرقية 2019",en:"Family Volunteering Award — Wi'am Association 2019",es:"Premio al Voluntariado Familiar — Asociación Wi'am 2019"}
+];
+/* Videos: add YouTube links or files in a "videos" folder next to index.html, e.g.
+   {yt:"https://www.youtube.com/watch?v=XXXX", ar:"عنوان", en:"Title", es:"Título"}
+   {file:"videos/clip1.mp4", ar:"عنوان", en:"Title", es:"Título"} */
+const VIDEOS = [];
+
+const T_EXTRA = {
+ar:{g_eyebrow:"من الميدان",g_title:"لحظات من دوراتي ولقاءاتي",g_text:"من المملكة إلى نيجيريا وأمريكا — صور حقيقية من برامج قدّمتُها ولقاءات شاركتُ فيها.",t_eyebrow:"قالوا عن دوراتي",t_title:"كلمات أعتز بها",t_text:"رسائل حقيقية من مشاركين وجهات تعاونتُ معها — نُقلت كما وصلتني.",v_eyebrow:"العمل التطوعي",v_title:"العطاء جزء من رسالتي",v_text:"إلى جانب عملي المهني، أؤمن بأن التطوع يصنع الفرق في حياة الأسر والمجتمع.",vd_eyebrow:"مقاطع إثرائية",vd_title:"نصائح قصيرة لأسرة أكثر تفاهماً",nav_field:"من الميدان"},
+en:{g_eyebrow:"From the field",g_title:"Moments from my courses and sessions",g_text:"From Saudi Arabia to Nigeria and the USA — real photos from programs I've delivered and events I've joined.",t_eyebrow:"What participants say",t_title:"Words I cherish",t_text:"Real messages from participants and partner organizations (translated from Arabic).",v_eyebrow:"Volunteering",v_title:"Giving is part of my mission",v_text:"Alongside my professional work, I believe volunteering makes a real difference for families and communities.",vd_eyebrow:"Short videos",vd_title:"Quick tips for a more understanding family",nav_field:"Field"},
+es:{g_eyebrow:"Desde el terreno",g_title:"Momentos de mis cursos y encuentros",g_text:"De Arabia Saudita a Nigeria y EE. UU. — fotos reales de programas que he impartido y eventos en los que he participado.",t_eyebrow:"Lo que dicen los participantes",t_title:"Palabras que valoro",t_text:"Mensajes reales de participantes y organizaciones colaboradoras (traducidos del árabe).",v_eyebrow:"Voluntariado",v_title:"Dar es parte de mi misión",v_text:"Además de mi trabajo profesional, creo que el voluntariado marca la diferencia en las familias y la comunidad.",vd_eyebrow:"Videos cortos",vd_title:"Consejos breves para una familia con más entendimiento",nav_field:"Terreno"}
+};
+
+const T = {
+ar:{name:"ريما مكاوي",title_short:"مستشارة أسرية",nav_about:"نبذة عن المستشارة",nav_programs:"البرامج",nav_consult:"الاستشارات",nav_orgs:"للجهات",nav_contact:"تواصل",
+hero_pill:"🌿 مستشارة أسرية",hero_title:"ميثاقٌ أسريٌّ <em>متوازن</em>",hero_text:"برامج تدريبية واستشارات أسرية أونلاين، بخبرة أكثر من 15 عاماً في العمل الاجتماعي والإرشاد الأسري — لكل أسرة عربية أينما كانت.",cta_programs:"استعرضي البرامج",cta_consult:"احجزي استشارة",stat1:"سنة خبرة",stat2:"جهات ومؤسسات دربتُ فيها",stat3:"جوائز وألقاب تكريم",stat4:"قارات قدّمتُ فيها",ct_x:"إكس (تويتر)",fc1:"جلسات أونلاين عبر زوم باللغة العربية",fc2:"سرية تامة",
+about_eyebrow:"نبذة عن المستشارة",about_title:"أهلاً، أنا ريما مكاوي",about_p1:"مستشارة أسرية، أقدّم الاستشارات الأسرية وأعمل في المجال الريادي الاجتماعي منذ عام 2008.",about_p2:"عملتُ مع مركز الحماية الأسري، وقدّمتُ الاستشارات في جمعية مودة للحد من الطلاق. واليوم يتركّز عملي على البرامج الأسرية والدورات والاستشارات.",about_p3:"قدّمتُ العديد من البرامج والدورات داخل مدن المملكة وفي بعض دول العالم، منها جلسات حوارية مع الطلبة المبتعثين في الولايات المتحدة الأمريكية — تحديداً مدينة سان دييغو، ودورات لدكاترة وطلبة جامعة في مدينة كانو بنيجيريا (أفريقيا). واليوم أقدّمها أونلاين لتصل لكل أسرة عربية — في الوطن أو في الغربة.",creds_title:"المؤهلات والاعتمادات",exp_title:"محطات من خبرتي",
+prog_eyebrow:"البرامج التدريبية",prog_title:"برامج عملية لأسرةٍ أكثر استقراراً وتفاهماً",prog_text:"برامج قدّمتُها لجمعيات ومؤسسات عديدة، وأصبحت متاحة الآن أونلاين للأمهات والآباء أينما كانوا. <br><b>🗣️ جميع الدورات والجلسات تُقدَّم باللغة العربية.</b>",prog_note:"📅 المواعيد والرسوم تُرسل عند التسجيل عبر واتساب.",online:"أونلاين مباشر · زوم",register:"سجّلي الآن",new:"جديد",
+c_eyebrow:"الاستشارات الأسرية الفردية",c_title:"مساحة آمنة تتحدثين فيها بحرية",c_text:"جلسة خاصة أونلاين نناقش فيها ما يشغلك، ونضع معاً خطوات عملية تناسب أسرتك — بسرية تامة.",
+ab_eyebrow:"للمبتعثين والأسر المقيمة في الخارج",ab_title:"تعيشون خارج الوطن للدراسة أو العمل؟ أسرتكم معكم… وأنا معكم",ab_text:"أعرف تحديات الأسرة السعودية والخليجية في الخارج عن قرب: قدّمتُ جلسات حوارية للطلبة المبتعثين في سان دييغو بأمريكا، وأعيش حالياً خارج المملكة. جلساتي أونلاين وتناسب فرق التوقيت.",ab_badge:"✈️ سبق تقديمها للمبتعثين في سان دييغو — أمريكا",ab_btn:"تواصلي معي",
+o_eyebrow:"للجمعيات والمدارس والمؤسسات",o_title:"برامج تدريبية مصمّمة لجهتكم",o_text:"أصمّم وأقدّم برامج وورش عمل للمستفيدين والموظفين — حضورياً أو أونلاين. قدّمتُ في أغلب مدن المملكة بالتعاقد مع جهات عديدة، وفي نيجيريا وأمريكا. وأقدّم ورشي بأسلوب التيسير التفاعلي (منهجية FIRST): يشارك فيها الحضور ويطبّقون، وليست محاضرات تلقينية.",o_prev:"جهات قدّمتُ فيها دورات ومحاضرات",o_btn:"اطلبوا عرضاً تدريبياً",pr_online:"أونلاين",pr_inperson:"حضوري",from:"يبدأ من",sar:"ر.س",pr_per:"للدورة",pr_per2:"للدورة — في أي مدينة بالمملكة",pr_note:"السعر النهائي حسب مدة البرنامج وعدد المشاركين.",
+aw_eyebrow:"جوائز وتكريم",aw_title:"ثقة وتقدير على مدى السنوات",soon_title:"قريباً: دورات مسجّلة وكتيّبات للأسرة 📚",soon_text:"تعلّمي في الوقت الذي يناسبك. تواصلي معي ليصلك الخبر أولاً.",soon_btn:"أخبريني عند الإطلاق",
+ct_eyebrow:"تواصل",ct_title:"يسعدني تواصلكِ",ct_wa:"واتساب",ct_mail:"البريد الإلكتروني",ft:"© 2026 ريما مكاوي — جميع الحقوق محفوظة.",
+msg_hello:"السلام عليكم أ. ريما، ",msg_consult:"السلام عليكم أ. ريما، أرغب بحجز استشارة أسرية.",msg_abroad:"السلام عليكم أ. ريما، نحن أسرة مقيمة في الخارج (ابتعاث أو عمل) وأرغب بالاستفسار.",msg_org:"السلام عليكم أ. ريما، نرغب في عرض برنامج تدريبي لجهتنا.",msg_soon:"السلام عليكم أ. ريما، أرغب أن يصلني خبر إطلاق الدورات المسجّلة.",msg_prog:"السلام عليكم أ. ريما، أرغب بالتسجيل في برنامج: "},
+en:{name:"Reema Makkawi",title_short:"Family Counselor",nav_about:"About the counselor",nav_programs:"Programs",nav_consult:"Counseling",nav_orgs:"Organizations",nav_contact:"Contact",
+hero_pill:"🌿 Family Counselor",hero_title:"A family pact, <em>in balance</em>",hero_text:"Online training programs and family counseling, backed by 15+ years in social work and family counseling — for every Arab family, wherever they are.",cta_programs:"Explore programs",cta_consult:"Book a session",stat1:"Years of experience",stat2:"Organizations I've trained at",stat3:"Awards & honors",stat4:"Continents I've trained in",ct_x:"X (Twitter)",fc1:"Online Zoom sessions in Arabic",fc2:"Fully confidential",
+about_eyebrow:"About the counselor",about_title:"Hello, I'm Reema Makkawi",about_p1:"A family counselor: I provide family counseling and have worked in social entrepreneurship since 2008.",about_p2:"I've worked with the Family Protection Center and provided counseling at the Mawaddah Association for divorce reduction. Today my work focuses on family programs, courses and counseling.",about_p3:"I've delivered many programs and courses across Saudi cities and in several countries, including dialogue sessions with Saudi scholarship students in the USA — specifically San Diego — and courses for university professors and students in Kano, Nigeria (Africa). Today I offer them online, for every Arab family at home or abroad.",creds_title:"Qualifications & accreditations",exp_title:"Career highlights",
+prog_eyebrow:"Training programs",prog_title:"Practical programs for a more stable, understanding family",prog_text:"Programs I've delivered to many associations and foundations — now available online for parents everywhere. <br><b>🗣️ All courses and sessions are delivered in Arabic.</b>",prog_note:"📅 Dates and fees are shared when you register via WhatsApp.",online:"Live online · Zoom",register:"Register now",new:"New",
+c_eyebrow:"Individual family counseling",c_title:"A safe space to speak freely",c_text:"A private online session to discuss what's on your mind and build practical next steps for your family — fully confidential. <br><b>🌐 Consultations are also available in English and Spanish via written WhatsApp messages, with the help of translation tools.</b>",
+ab_eyebrow:"For scholarship students & families living abroad",ab_title:"Living abroad to study or work? Your family is with you… and so am I",ab_text:"I know first-hand the challenges Saudi and Gulf families face abroad: I've held dialogue sessions with Saudi scholarship students in San Diego, USA, and I currently live outside the Kingdom. My sessions are online and fit your time zone.",ab_badge:"✈️ Previously delivered to scholarship students in San Diego, USA",ab_btn:"Get in touch",
+o_eyebrow:"For associations, schools & organizations",o_title:"Training programs designed for your organization",o_text:"I design and deliver programs and workshops for beneficiaries and staff — in person or online. I've delivered programs in most Saudi cities under contracts with many organizations, as well as in Nigeria and the USA. My workshops follow an interactive facilitation approach (FIRST methodology): participants engage and practice rather than just listen.",o_prev:"Organizations where I've delivered courses",o_btn:"Request a training proposal",pr_online:"Online",pr_inperson:"In person",from:"From",sar:"SAR",pr_per:"per course",pr_per2:"per course — any city in Saudi Arabia",pr_note:"Final price depends on program length and number of participants.",
+aw_eyebrow:"Awards & recognition",aw_title:"Trust and recognition over the years",soon_title:"Coming soon: recorded courses & family guides 📚",soon_text:"Learn at your own pace. Get in touch to hear about it first.",soon_btn:"Notify me at launch",
+ct_eyebrow:"Contact",ct_title:"I'd love to hear from you",ct_wa:"WhatsApp",ct_mail:"Email",ft:"© 2026 Reema Makkawi — All rights reserved.",
+msg_hello:"Hello Ms. Reema, ",msg_consult:"Hello Ms. Reema, I'd like to book a family counseling session.",msg_abroad:"Hello Ms. Reema, we're an Arab family living abroad and I'd like to ask about your services.",msg_org:"Hello Ms. Reema, we'd like a training proposal for our organization.",msg_soon:"Hello Ms. Reema, please let me know when the recorded courses launch.",msg_prog:"Hello Ms. Reema, I'd like to register for the program: "},
+es:{name:"Reema Makkawi",title_short:"Consejera Familiar",nav_about:"Sobre la consejera",nav_programs:"Programas",nav_consult:"Consejería",nav_orgs:"Organizaciones",nav_contact:"Contacto",
+hero_pill:"🌿 Consejera Familiar",hero_title:"Un pacto familiar <em>en equilibrio</em>",hero_text:"Programas de formación y consejería familiar en línea, con más de 15 años de experiencia en trabajo social y orientación familiar — para toda familia árabe, esté donde esté.",cta_programs:"Ver programas",cta_consult:"Reservar una sesión",stat1:"Años de experiencia",stat2:"Organizaciones donde he formado",stat3:"Premios y reconocimientos",stat4:"Continentes donde he formado",ct_x:"X (Twitter)",fc1:"Sesiones en línea por Zoom en árabe",fc2:"Total confidencialidad",
+about_eyebrow:"Sobre la consejera",about_title:"Hola, soy Reema Makkawi",about_p1:"Consejera familiar: ofrezco orientación familiar y trabajo en el emprendimiento social desde 2008.",about_p2:"He trabajado con el Centro de Protección Familiar y he brindado consejería en la Asociación Mawaddah para la reducción del divorcio. Hoy mi trabajo se centra en programas familiares, cursos y consejería.",about_p3:"He impartido numerosos programas y cursos en ciudades de Arabia Saudita y en varios países, entre ellos sesiones de diálogo con estudiantes becados saudíes en EE. UU. — concretamente en San Diego — y cursos para profesores y estudiantes universitarios en Kano, Nigeria (África). Hoy los ofrezco en línea para toda familia árabe, en su país o en el extranjero.",creds_title:"Formación y acreditaciones",exp_title:"Trayectoria",
+prog_eyebrow:"Programas de formación",prog_title:"Programas prácticos para una familia más estable y con más entendimiento",prog_text:"Programas que he impartido en muchas asociaciones y fundaciones, ahora disponibles en línea para padres de todo el mundo. <br><b>🗣️ Todos los cursos y sesiones se imparten en árabe.</b>",prog_note:"📅 Las fechas y tarifas se envían al inscribirte por WhatsApp.",online:"En vivo en línea · Zoom",register:"Inscríbete",new:"Nuevo",
+c_eyebrow:"Consejería familiar individual",c_title:"Un espacio seguro para hablar con libertad",c_text:"Una sesión privada en línea para hablar de lo que te preocupa y definir juntos pasos prácticos para tu familia, con total confidencialidad. <br><b>🌐 Las consultas también están disponibles en inglés y español mediante mensajes escritos de WhatsApp, con apoyo de herramientas de traducción.</b>",
+ab_eyebrow:"Para estudiantes becados y familias que viven en el extranjero",ab_title:"¿Vives fuera para estudiar o trabajar? Tu familia está contigo… y yo también",ab_text:"Conozco de cerca los retos de las familias saudíes y del Golfo en el extranjero: he realizado sesiones de diálogo con estudiantes becados en San Diego, EE. UU., y actualmente vivo fuera del Reino. Mis sesiones son en línea y se adaptan a tu zona horaria.",ab_badge:"✈️ Ya impartido a estudiantes becados en San Diego, EE. UU.",ab_btn:"Contáctame",
+o_eyebrow:"Para asociaciones, escuelas y organizaciones",o_title:"Programas de formación diseñados para su organización",o_text:"Diseño e imparto programas y talleres para beneficiarios y personal, presenciales o en línea. He impartido programas en la mayoría de las ciudades saudíes, en Nigeria y en EE. UU. Mis talleres siguen un enfoque de facilitación interactiva (metodología FIRST): los participantes intervienen y practican.",o_prev:"Organizaciones donde he impartido cursos",o_btn:"Solicitar una propuesta",pr_online:"En línea",pr_inperson:"Presencial",from:"Desde",sar:"SAR",pr_per:"por curso",pr_per2:"por curso — cualquier ciudad de Arabia Saudita",pr_note:"El precio final depende de la duración y del número de participantes.",
+aw_eyebrow:"Premios y reconocimientos",aw_title:"Confianza y reconocimiento a lo largo de los años",soon_title:"Próximamente: cursos grabados y guías para la familia 📚",soon_text:"Aprende a tu ritmo. Escríbeme para enterarte primero.",soon_btn:"Avísame del lanzamiento",
+ct_eyebrow:"Contacto",ct_title:"Me encantará saber de ti",ct_wa:"WhatsApp",ct_mail:"Correo electrónico",ft:"© 2026 Reema Makkawi — Todos los derechos reservados.",
+msg_hello:"Hola Sra. Reema, ",msg_consult:"Hola Sra. Reema, quisiera reservar una sesión de consejería familiar.",msg_abroad:"Hola Sra. Reema, somos una familia árabe en el extranjero y quisiera información.",msg_org:"Hola Sra. Reema, quisiéramos una propuesta de formación para nuestra organización.",msg_soon:"Hola Sra. Reema, avíseme cuando lancen los cursos grabados.",msg_prog:"Hola Sra. Reema, quisiera inscribirme en el programa: "}
+};
+
+/* ---------- Render ---------- */
+let lang = "ar";
+try{ lang = localStorage.getItem("rm_lang") || "ar" }catch(e){}
+const $ = s=>document.querySelector(s), $$ = s=>document.querySelectorAll(s);
+const L = o => o[lang] || o.en;
+const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+
+/* Consultation types (each card books on WhatsApp with its own message) */
+const CTYPES = [
+  {e:"💍",slogan:{ar:"اتصال قبل الانفصال",en:"Connect before you separate",es:"Conectar antes de separarse"},
+   ar:["الاستشارات الزوجية","جلسات للزوجين قبل اتخاذ قرار الانفصال: نفتح باب الحوار من جديد، ونفهم جذور الخلاف، ونبحث معاً عن حلول تحفظ البيت."],
+   en:["Marriage counseling","Sessions for couples before deciding to separate: we reopen dialogue, understand the roots of the conflict, and look for solutions together that keep the home intact."],
+   es:["Consejería matrimonial","Sesiones para parejas antes de decidir separarse: reabrimos el diálogo, entendemos el origen del conflicto y buscamos juntos soluciones que protejan el hogar."]},
+  {e:"👨‍👩‍👧",ar:["تربية الأبناء والسلوك","التعامل مع العناد والغضب والسلوكيات الصعبة، وبناء علاقة قائمة على الثقة والحزم اللطيف."],en:["Parenting and behavior","Handling stubbornness, anger and difficult behavior, and building a relationship based on trust and kind firmness."],es:["Crianza y conducta","Manejar la terquedad, el enojo y las conductas difíciles, y construir una relación basada en la confianza y la firmeza amable."]},
+  {e:"🧑‍🎓",ar:["المراهقة","فهم مرحلة المراهقة واحتواء تقلّباتها، وتعديل السلوك دون صدام بين الأهل والأبناء."],en:["Adolescence","Understanding adolescence and its ups and downs, and improving behavior without clashes between parents and teens."],es:["Adolescencia","Comprender la adolescencia y sus cambios, y mejorar la conducta sin choques entre padres e hijos."]},
+  {e:"🛡️",ar:["حماية الطفل والأسرة","دعم الأسر في حالات التحرش والعنف الأسري، بخطة علاجية تعيد الأمان للطفل والهدوء للبيت — بسرية تامة."],en:["Child and family protection","Supporting families facing harassment or domestic violence, with a healing plan that restores the child's safety and calm at home — fully confidential."],es:["Protección del niño y la familia","Apoyo a familias ante situaciones de acoso o violencia familiar, con un plan de recuperación que devuelve la seguridad al niño y la calma al hogar, con total confidencialidad."]},
+  {e:"🏡",ar:["الخلافات والاستقرار الأسري","حلول عملية للخلافات المتكررة بين أفراد الأسرة، وتقنيات تعيد التوازن والتفاهم داخل البيت."],en:["Family conflict and stability","Practical solutions for recurring conflicts between family members, and techniques that restore balance and understanding at home."],es:["Conflictos y estabilidad familiar","Soluciones prácticas para conflictos repetidos entre los miembros de la familia, y técnicas que devuelven el equilibrio y el entendimiento al hogar."]},
+  {e:"✈️",ar:["الأسرة في الغربة","التكيّف مع الحياة خارج الوطن، والحفاظ على هوية الأبناء وقيمهم ولغتهم العربية."],en:["Families abroad","Adapting to life away from home, and preserving children's identity, values and Arabic language."],es:["Familias en el extranjero","Adaptarse a la vida fuera del país y preservar la identidad, los valores y la lengua árabe de los hijos."]}
+];
+/* Articles: newest first. "body" is written in Arabic; ar/en/es hold the title and short summary. */
+const ARTICLES = [
+  {e:"💍",
+   ar:["اتصال قبل الانفصال","تمضي بنا الحياة عبر محطات كثيرة… وفي الحياة الزوجية لا بد من وقفة صادقة لإصلاح ما تكدّر، قبل أن يصبح الانفصال هو الطريق الوحيد."],
+   en:["Connect before you separate","Life carries us through many stations… and in marriage, an honest pause to repair what has been clouded can come before separation becomes the only road."],
+   es:["Conectar antes de separarse","La vida nos lleva por muchas estaciones… y en el matrimonio, una pausa sincera para reparar lo dañado puede llegar antes de que la separación sea el único camino."],
+   body:`<p>تمضي بنا الحياة عبر محطات كثيرة، ويحملنا الزمن من رحلة إلى أخرى. وفي كل محطة يجدر بنا أن نتوقف قليلاً؛ لنأخذ منها أجمل ما فيها، ونترك فيها أثراً طيباً، ونستفيد منها قدر الإمكان قبل أن نواصل المسيرة.</p>
+<p>والحياة الزوجية كذلك؛ يمرّ فيها الزوجان بمراحل كثيرة، بعضها يملؤه الفرح، وبعضها يحمل ما يعكّر صفو العلاقة. وهنا لا بد من وقفة صادقة لإصلاح ما تكدّر في الداخل، حتى يمضيا معاً إلى المحطة التالية بهدوء وسلام.</p>
+<p>وفي بعض الأحيان تتعقّد أمور هذه الرحلة، فنحتاج إلى من يعيننا برأيه ومشورته. وقد حثّنا ديننا على المشورة، فقال تعالى: ﴿وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ﴾، وقال رسولنا الكريم ﷺ: «المستشار مؤتمن».</p>
+<h4>علامات تقول لكما: حان وقت الاستشارة</h4>
+<ul><li><b>الحوار صار جداراً:</b> كل نقاش ينتهي بصمت طويل أو بصوت مرتفع.</li><li><b>تكرار نفس الخلاف:</b> الموضوع نفسه يعود كل مرة دون حل.</li><li><b>البرود العاطفي:</b> تعيشان تحت سقف واحد، لكن كلاً منكما في عالم منفصل.</li><li><b>دخول الأبناء في الخلاف:</b> يشهدون الشجار، أو يُستخدمون رسلاً بينكما.</li><li><b>التفكير في الانفصال:</b> مجرد تكرار الفكرة سبب كافٍ للتوقف والمراجعة.</li></ul>
+<h4>لماذا «اتصال» قبل الانفصال؟</h4>
+<p>لأن كثيراً من الخلافات ليست في حجم المشكلة، بل في طريقة التواصل حولها. وحين يجد كل طرف مساحة آمنة يُسمَع فيها دون مقاطعة أو اتهام، تتضح الصورة، ويتبيّن أن ما يجمع الزوجين أكبر مما يفرّقهما.</p>
+<p>فقبل أن يتخذ الزوجان أي قرار، عليهما أن يبادرا بالاتصال وطلب المشورة، قبل أن تكبر المشكلة وتتعقّد، فلا يجدان أمامهما إلا طريق الانفصال.</p>
+<p class="end">لذلك… اتصل قبل أن تنفصل.</p>
+<p class="sign">— ريما مكاوي، مستشارة أسرية</p>`,
+   msg:"msg_consult"},
+  {e:"🛡️",
+   ar:["تنمّرٌ باسم المزاح… قد يبدأ من البيت","كلمة ساخرة في مجلس العائلة قد تبدو مزحة، لكنها قد تهزّ ثقة طفل لسنوات… وتصنع منه متنمّراً دون أن نشعر."],
+   en:["Bullying disguised as a joke… may start at home","A mocking word at a family gathering may seem like a joke, yet it can shake a child's confidence for years… and quietly turn them into a bully."],
+   es:["Acoso disfrazado de broma… puede empezar en casa","Una burla en una reunión familiar puede parecer una broma, pero puede quebrar la confianza de un niño durante años… y convertirlo, sin darnos cuenta, en acosador."],
+   body:`<p>انتشرت في الآونة الأخيرة ظاهرة التنمّر، وقد لا يدرك بعضنا أن ما يصدر منه من سلوكيات هو تنمّر، ويظنه مجرد «مزحة ثقيلة».</p>
+<p>هل تعلم عزيزي القارئ أن بعض أشكال التنمّر يبدأ من العائلة؟ نعم… من العائلة.</p>
+<p>حين يجتمع أفراد الأسرة، ويبدأ أحدهم بإلقاء عبارات ساخرة على فرد منهم بدافع المزاح، يتتابع الجميع في التعليق، وتتعالى الضحكات عليه… فيشعر الطفل بالإحراج، وتهتز ثقته بنفسه، ويتعلم في الوقت نفسه كيف يتنمّر على أصدقائه، أو على أقاربه الأصغر منه سناً. وهكذا يُصنع المتنمّر… بسبب تنمّر عائلته عليه.</p>
+<p>وفي مرحلة المراهقة تزداد الصورة وضوحاً؛ فما إن تبدأ علامات البلوغ بالظهور على الابن أو الابنة، حتى تبدأ التعليقات، وللأسف، أول من يعلّق في بعض الأسر (لا كلها) هم الأهل أنفسهم: على حجم الأنف، أو كثافة الشعر، أو تغيّر الجسم، أو تغيّر الصوت. وتنهال عليه العبارات السلبية والضحكات، فيبدأ يشعر بالخجل من شكله، في مرحلة هو أحوج ما يكون فيها إلى الطمأنينة والقبول.</p>
+<p>ويستمر الأمر على أنه «مزحة»، وهو في الحقيقة كارثة صامتة قد تترك آثاراً نفسية عميقة تمتد لسنوات طويلة. ولدينا قصص واقعية كثيرة جداً كان سببها تنمّر عائلي بدأ منذ الصغر، ثم تبعه تنمّر مدرسي، حتى انتشرت الظاهرة شيئاً فشيئاً في الأماكن العامة والخاصة.</p>
+<h4>علامات تدل على أن طفلك يتعرّض للتنمّر</h4>
+<ul><li>يرفض الذهاب إلى المدرسة، أو يكثر من الشكوى من ألم في البطن أو الرأس.</li><li>يتغيّر مزاجه فجأة: انطواء، أو عصبية، أو بكاء بلا سبب واضح.</li><li>يتجنّب التجمعات العائلية، أو يتضايق من الحديث عن شكله.</li><li>يتراجع مستواه الدراسي، ويفقد اهتمامه بما كان يحبه.</li><li>يضطرب نومه أو أكله، أو تتكرر عنده الكوابيس.</li></ul>
+<h4>كيف نحمي أبناءنا؟</h4>
+<ul><li>نوقف السخرية في البيت فوراً، حتى لو كانت «مزحة»، ونعلّم الكبار قبل الصغار.</li><li>نستمع للطفل بهدوء، ونصدّقه، ولا نقلّل من مشاعره.</li><li>نطمئن المراهق بأن تغيّرات جسمه طبيعية، ونمدحه بما فيه من جميل.</li><li>نتواصل مع المدرسة بهدوء إذا كان التنمّر هناك.</li><li>نطلب المساعدة المتخصصة إذا استمرت الأعراض.</li></ul>
+<p class="end">الكلمة التي تُضحك المجلس… قد تُبكي طفلاً سنوات.<br>فلنجعل بيوتنا أول مكان يشعر فيه أبناؤنا بالأمان.</p>
+<p class="sign">— ريما مكاوي، مستشارة أسرية</p>`,
+   msg:"msg_consult"}
+];
+
+/* Family Pact Program stages */
+const PACT = [
+  {ar:["الاستماع والتقييم","جلسة مع كل طرف لفهم الصورة كاملة من جميع الزوايا."],en:["Listening and assessment","A session with each person to understand the full picture from every side."],es:["Escucha y evaluación","Una sesión con cada persona para entender la situación completa desde todos los ángulos."]},
+  {ar:["جلسات مشتركة","نبني فيها الحوار، ونقرّب وجهات النظر، ونعالج جذور الخلاف."],en:["Joint sessions","We build dialogue, bring viewpoints closer, and address the roots of conflict."],es:["Sesiones conjuntas","Construimos el diálogo, acercamos posturas y tratamos el origen del conflicto."]},
+  {ar:["صياغة الميثاق","اتفاق مكتوب على أسلوب الحوار وحل الخلاف والأدوار داخل البيت."],en:["Writing the pact","A written agreement on how you talk, resolve conflict, and share roles at home."],es:["Redacción del pacto","Un acuerdo escrito sobre cómo dialogar, resolver conflictos y repartir los roles en casa."]},
+  {ar:["المتابعة","جلسة متابعة للاطمئنان على الالتزام واستقرار الأسرة."],en:["Follow-up","A follow-up session to make sure the pact holds and the family stays stable."],es:["Seguimiento","Una sesión de seguimiento para asegurar el compromiso y la estabilidad familiar."]}
+];
+const STEPS = [
+  {ar:["تواصلي معي عبر واتساب","اختاري نوع الاستشارة واكتبي لي باختصار ما يشغلك."],en:["Message me on WhatsApp","Choose the type of consultation and briefly tell me what's on your mind."],es:["Escríbeme por WhatsApp","Elige el tipo de consulta y cuéntame brevemente lo que te preocupa."]},
+  {ar:["نحدد موعداً يناسبك","بمرونة تناسب وقتك وفرق التوقيت أينما كنتِ."],en:["We set a time that suits you","Flexible scheduling that fits your day and time zone, wherever you are."],es:["Acordamos una hora","Con horarios flexibles que se adaptan a tu día y a tu zona horaria."]},
+  {ar:["جلسة أونلاين عبر زوم","نتحدث بحرية وسرية تامة، ونخرج بخطوات عملية تناسب أسرتك."],en:["Online session on Zoom","We talk freely and in full confidence, and leave with practical steps for your family."],es:["Sesión en línea por Zoom","Hablamos con libertad y total confidencialidad, y salimos con pasos prácticos para tu familia."]}
+];
+
+/* Two views of one file: main page for families, and index.html?more for the full journey */
+const MORE = new URLSearchParams(location.search).has("more");
+document.body.classList.toggle("more", MORE);
+if (MORE) $("#field").before($("#journey")); /* full journey first, then the photos */
+/* Family programs shown on the main page, in this order (first 6 visible, the rest behind a button) */
+/* Family Pact program card — "soon" badge; remove soon:1 when it launches */
+PROGRAMS.unshift({e:"📜",k:"pact",soon:1,ar:["برنامج الميثاق الأسري","برنامج جلسات متدرّج للزوجين أو للأسرة، ينتهي بـ«ميثاق» مكتوب تتفقون فيه على أسلوب الحوار وحل الخلاف والأدوار داخل البيت.","للزوجين والأسرة"],en:["The Family Pact Program","A step-by-step series of sessions for couples or families, ending with a written \"pact\" on how you talk, resolve conflict and share roles at home.","Couples & families"],es:["Programa Pacto Familiar","Una serie progresiva de sesiones para parejas o familias que termina con un \"pacto\" escrito sobre cómo dialogar, resolver conflictos y repartir los roles en casa.","Parejas y familias"]});
+const MAIN_PROGS = ["pact","couples","teen","positive","childvoice","bridges","dialogue","values","kids","bullying","abroad"];
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.title = lang==="ar" ? "ريما مكاوي | مستشارة أسرية" : `Reema Makkawi | ${t.title_short}`;
+  $$("[data-t]").forEach(el=>{ if(t[el.dataset.t]!==undefined) el.textContent = t[el.dataset.t] });
+  $$("[data-th]").forEach(el=>el.innerHTML = t[el.dataset.th]);
+  $$("#langs button").forEach(b=>b.classList.toggle("active", b.dataset.l===lang));
+
+  document.title = (MORE ? t.more_title + " | " : "") + document.title;
+  const credHTML = list => list.map(c=>{const [b,s]=L(c);return `<div class="cred"><span class="ic">${c.ic}</span><div><b>${b}</b><span>${s}</span></div></div>`}).join("");
+  $("#creds").innerHTML = credHTML(CREDS.slice(0,5));
+  $("#credsAll").innerHTML = credHTML(CREDS);
+  $$(".lim").forEach(el=>el.classList.remove("showall"));
+  $("#timeline").innerHTML = TIMELINE.map(x=>{const [b,s]=L(x);return `<div class="tl"><span class="yr">${x.y}</span><b>${b}</b><span>${s}</span></div>`}).join("");
+  $("#progGrid").innerHTML = MAIN_PROGS.map(k=>PROGRAMS.find(p=>p.k===k)).filter(Boolean).map(p=>{const [n,d,a]=L(p);return `<article class="prog">${p.soon?`<span class="new soon">${t.soon_badge}</span>`:p.n?`<span class="new">${t.new}</span>`:""}<span class="emoji">${p.e}</span><h3>${n}</h3><p>${d}</p><div class="meta"><span>👥 ${a}</span><span>💻 ${t.online}</span></div><a class="btn btn-primary" target="_blank" rel="noopener" href="${waLink(p.soon?t.msg_pact:t.msg_prog+n)}">${p.soon?t.notify_me:t.register}</a></article>`}).join("");
+  $("#steps").innerHTML = STEPS.map((s,i)=>{const [b,d]=L(s);return `<li><span class="n">${i+1}</span><div><b>${b}</b><span>${d}</span></div></li>`}).join("");
+  $("#arts").innerHTML = ARTICLES.map(a=>{const [h,ex]=L(a);return `<article class="art"><span class="emoji">${a.e}</span><h3>${h}</h3><p class="ex">${ex}</p><details><summary>${t.read_more}</summary><div class="abody" dir="rtl" lang="ar">${lang!=="ar"?`<p class="note">${t.ar_only}</p>`:""}${a.body}<a class="btn btn-primary" target="_blank" rel="noopener" href="${waLink(t[a.msg])}">${t.cta_consult}</a></div></details></article>`}).join("");
+  $("#pactSteps").innerHTML = PACT.map((s,i)=>{const [b,d]=L(s);return `<div class="pstep"><span class="n">${i+1}</span><b>${b}</b><span>${d}</span></div>`}).join("");
+  $("#cTypes").innerHTML = CTYPES.map(c=>{const [n,d]=L(c);return `<div class="ctype${c.slogan?" hl":""}"><span class="emoji">${c.e}</span><h4>${n}</h4>${c.slogan?`<span class="slogan">${L(c.slogan)}</span>`:""}<p>${d}</p><a class="btn btn-ghost" target="_blank" rel="noopener" href="${waLink(t.msg_ctype+n)}">${t.book}</a></div>`}).join("");
+  $("#abList").innerHTML = L(AB_LIST).map(x=>`<li>${x}</li>`).join("");
+  $("#oTypes").innerHTML = O_TYPES.map(o=>{const [b,s]=L(o);return `<div class="org-type"><div class="emoji">${o.e}</div><b>${b}</b><span>${s}</span></div>`}).join("");
+  $("#oChips").innerHTML = L(O_CHIPS).map(x=>`<span>${x}</span>`).join("");
+  $("#awards").innerHTML = AWARDS.map(a=>{const [b,s]=L(a);return `<div class="award"><div class="medal">${a.e}</div><b>${b}</b><span>${s}</span></div>`}).join("");
+  $("#members").innerHTML = L(MEMBERS).map(x=>`<span>${x}</span>`).join("");
+  $("#gallery").innerHTML = GALLERY.map((g,i)=>(!MORE && !g.m) ? "" : `<figure class="gitem" data-i="${i}"><img loading="lazy" src="${g.src}" alt="${L(g)}"><span class="tag">${g.tag}</span><figcaption>${L(g)}</figcaption></figure>`).join("");
+  $("#quotes").innerHTML = QUOTES.map(q=>{const [p,w]=L(q);return `<div class="quote"><p>${p}</p><span>— ${w}</span></div>`}).join("");
+  $("#vgrid").innerHTML = VOLUN.map(v=>`<div class="vitem"><span class="emoji">${v.e}</span><p>${L(v)}</p></div>`).join("");
+  $("#videos").hidden = !VIDEOS.length;
+  $("#vidGrid").innerHTML = VIDEOS.map(v=>{const id=(v.yt||"").match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);return `<div class="video">${id?`<iframe src="https://www.youtube.com/embed/${id[1]}" allowfullscreen loading="lazy"></iframe>`:`<video src="${v.file}" controls preload="metadata"></video>`}<h3>${L(v)}</h3></div>`}).join("");
+  renderHub();
+  $$(".wa").forEach(a=>{ a.href = waLink(t[a.dataset.msg]||""); a.target="_blank"; a.rel="noopener" });
+  try{ localStorage.setItem("rm_lang", lang) }catch(e){}
+}
+
+Object.assign(T_EXTRA.ar,{nav_tours:"الرحلات",tr_eyebrow:"الإرشاد السياحي",tr_title:"جولات ورحلات برفقة مرشدة مرخّصة",tr_text:"أحمل رخصة الإرشاد السياحي من وزارة السياحة، وقدّمتُ جولات سياحية تعرّف بتاريخ المكان وثقافته. وأشارك رحلاتي ويومياتها أولاً بأول على سناب شات.",tr_btn:"استفسري عن الرحلات",tr_snap:"تابعي رحلاتي على سناب",msg_tour:"السلام عليكم أ. ريما، أرغب بالاستفسار عن الرحلات والجولات.",imp_title:"تحدياتٌ واجهتها مع الأسر… وتجاوزناها معاً",imp1:"أسهمتُ في تعديل سلوك عدد من المراهقات من خلال البرامج والاستشارات.",imp2:"أسهمتُ في تحقيق التوازن داخل عدد من الأسر وتجنيبها كثيراً من الخلافات.",imp3:"وضعتُ تقنيات عملية لاستقرار عدد من الأسر، وطرحتُ لكل حالة الحلول المناسبة لها.",imp4:"رافقتُ أسراً تعرّض أطفالها للتحرش، ووضعتُ معها خطة علاجية تعيد للطفل أمانه وللأسرة توازنها.",imp5:"أسهمتُ في الحد من العنف داخل عدد من الأسر، بحلول عملية تحمي أفرادها وتعيد الهدوء للبيت."});
+Object.assign(T_EXTRA.en,{nav_tours:"Tours",tr_eyebrow:"Tour guiding",tr_title:"Tours and trips with a licensed guide",tr_text:"I hold a tour guide license from the Ministry of Tourism and have led tours that bring a place's history and culture to life. I share my trips day by day on Snapchat.",tr_btn:"Ask about trips",tr_snap:"Follow my trips on Snapchat",msg_tour:"Hello Ms. Reema, I'd like to ask about your trips and tours.",imp_title:"Challenges I've faced with families… and overcome together",imp1:"I've helped improve the behavior of a number of teenage girls through programs and counseling.",imp2:"I've helped bring balance to a number of families and spare them many conflicts.",imp3:"I've developed practical techniques for family stability, offering each case the solutions that fit it.",imp4:"I've supported families whose children experienced harassment, building a healing plan with them that restores the child's sense of safety and the family's balance.",imp5:"I've helped reduce violence in a number of families, with practical solutions that protect every member and bring calm back home."});
+Object.assign(T_EXTRA.es,{nav_tours:"Viajes",tr_eyebrow:"Guía turística",tr_title:"Recorridos y viajes con una guía con licencia",tr_text:"Tengo licencia de guía turística del Ministerio de Turismo y he realizado recorridos que dan vida a la historia y la cultura de cada lugar. Comparto mis viajes día a día en Snapchat.",tr_btn:"Consultar viajes",tr_snap:"Sigue mis viajes en Snapchat",msg_tour:"Hola Sra. Reema, quisiera información sobre sus viajes y recorridos.",imp_title:"Retos que he enfrentado con las familias… y superamos juntos",imp1:"He contribuido a mejorar el comportamiento de varias adolescentes mediante programas y consejería.",imp2:"He ayudado a lograr el equilibrio en varias familias y a evitarles muchos conflictos.",imp3:"He desarrollado técnicas prácticas para la estabilidad familiar, ofreciendo a cada caso las soluciones adecuadas.",imp4:"He acompañado a familias cuyos hijos sufrieron acoso, creando con ellas un plan de recuperación que devuelve al niño su seguridad y a la familia su equilibrio.",imp5:"He contribuido a reducir la violencia en varias familias, con soluciones prácticas que protegen a cada miembro y devuelven la calma al hogar."});
+Object.assign(T_EXTRA.ar,{stat5:"استشارة أسرية",stat6:"متدرب ومتدربة",stat7:"أسرة استفادت"});Object.assign(T_EXTRA.en,{stat5:"Family consultations",stat6:"Trainees",stat7:"Families benefited"});Object.assign(T_EXTRA.es,{stat5:"Consultas familiares",stat6:"Personas formadas",stat7:"Familias beneficiadas"});
+Object.assign(T_EXTRA.ar,{nav_articles:"مقالات",ar_eyebrow:"مقالات ونصائح",ar_title:"كلمات تضيء طريق الأسرة",ar_text:"مقالات قصيرة أكتبها من خبرتي مع الأسر.",read_more:"اقرئي المقال كاملاً",ar_only:""});Object.assign(T_EXTRA.en,{nav_articles:"Articles",ar_eyebrow:"Articles and tips",ar_title:"Words that light the family's way",ar_text:"Short articles I write from my experience with families.",read_more:"Read the full article",ar_only:"This article is available in Arabic."});Object.assign(T_EXTRA.es,{nav_articles:"Artículos",ar_eyebrow:"Artículos y consejos",ar_title:"Palabras que iluminan el camino de la familia",ar_text:"Artículos breves que escribo desde mi experiencia con las familias.",read_more:"Leer el artículo completo",ar_only:"Este artículo está disponible en árabe."});
+Object.assign(T_EXTRA.ar,{pact_eyebrow:"برنامج متكامل",pact_title:"برنامج الميثاق الأسري",pact_text:"برنامج جلسات متدرّج للزوجين أو للأسرة، ينتهي بـ«ميثاق» مكتوب تتفقون فيه على أسلوب الحوار وحل الخلاف والأدوار داخل البيت — ليبقى مرجعاً لكم بعد انتهاء الجلسات.",pact_btn:"اسألي عن البرنامج",msg_pact:"السلام عليكم أ. ريما، أرغب بالاستفسار عن برنامج الميثاق الأسري."});
+Object.assign(T_EXTRA.en,{pact_eyebrow:"A complete program",pact_title:"The Family Pact Program",pact_text:"A step-by-step series of sessions for couples or families, ending with a written \"pact\" in which you agree on how to talk, resolve conflict and share roles at home — a reference you keep after the sessions end.",pact_btn:"Ask about the program",msg_pact:"Hello Ms. Reema, I'd like to ask about the Family Pact Program."});
+Object.assign(T_EXTRA.es,{pact_eyebrow:"Un programa completo",pact_title:"Programa Pacto Familiar",pact_text:"Una serie progresiva de sesiones para parejas o familias que termina con un \"pacto\" escrito en el que acuerdan cómo dialogar, resolver conflictos y repartir los roles en casa, una referencia para después de las sesiones.",pact_btn:"Preguntar por el programa",msg_pact:"Hola Sra. Reema, quisiera información sobre el Programa Pacto Familiar."});
+Object.assign(T_EXTRA.ar,{how_title:"كيف تتم الاستشارة؟",ct_types_title:"اختاري نوع الاستشارة",book:"احجزي هذه الاستشارة",msg_ctype:"السلام عليكم أ. ريما، أرغب بحجز استشارة: "});
+Object.assign(T_EXTRA.en,{how_title:"How does it work?",ct_types_title:"Choose your type of consultation",book:"Book this consultation",msg_ctype:"Hello Ms. Reema, I'd like to book a consultation: "});
+Object.assign(T_EXTRA.es,{how_title:"¿Cómo funciona?",ct_types_title:"Elige el tipo de consulta",book:"Reservar esta consulta",msg_ctype:"Hola Sra. Reema, quisiera reservar una consulta: "});
+Object.assign(T_EXTRA.ar,{ct_snap:"سناب شات — نصائح أسرية"});Object.assign(T_EXTRA.en,{ct_snap:"Snapchat — family tips"});Object.assign(T_EXTRA.es,{ct_snap:"Snapchat — consejos familiares"});
+Object.assign(T_EXTRA.ar,{more_btn:"مسيرتي كاملة ←",nav_more:"المزيد عنّي",more_eyebrow:"المزيد عنّي",more_title:"مسيرتي كاملة",back_btn:"→ العودة للصفحة الرئيسية",show_progs:"عرض كل البرامج",show_quotes:"اقرئي المزيد من الآراء",show_less:"عرض أقل",g_more:"شاهدي كل الصور والشهادات ←"});
+Object.assign(T_EXTRA.en,{more_btn:"See my full journey →",nav_more:"More about me",more_eyebrow:"More about me",more_title:"My full journey",back_btn:"← Back to home page",show_progs:"Show all programs",show_quotes:"Read more reviews",show_less:"Show less",g_more:"See all photos & certificates →"});
+Object.assign(T_EXTRA.es,{more_btn:"Ver mi trayectoria completa →",nav_more:"Más sobre mí",more_eyebrow:"Más sobre mí",more_title:"Mi trayectoria completa",back_btn:"← Volver al inicio",show_progs:"Ver todos los programas",show_quotes:"Leer más opiniones",show_less:"Ver menos",g_more:"Ver todas las fotos y certificados →"});
+Object.assign(T_EXTRA.ar,{hero_text:"استشارات أسرية ودورات تدريبية أونلاين باللغة العربية — للخلافات الزوجية، وتربية الأبناء، والمراهقة — بخبرة أكثر من 15 عاماً، لكل أسرة عربية أينما كانت.",cta_book_wa:"💬 احجزي استشارتك عبر واتساب",cta_courses:"📚 تصفّحي الدورات",hub_title:"كيف أقدر أساعدك؟",hub_sub:"اختاري ما تحتاجينه — كل قسم يفتح لوحده.",swipe_hint:"↔ اسحبي لقراءة المزيد",close:"✕ رجوع"});
+Object.assign(T_EXTRA.en,{hero_text:"Online family counseling and training courses in Arabic — for marital conflict, parenting and adolescence — backed by 15+ years of experience, for every Arab family wherever they are.",cta_book_wa:"💬 Book a session on WhatsApp",cta_courses:"📚 Browse courses",hub_title:"How can I help you?",hub_sub:"Pick what you need — each section opens on its own.",swipe_hint:"↔ Swipe to read more",close:"✕ Back"});
+Object.assign(T_EXTRA.es,{hero_text:"Consejería familiar y cursos de formación en línea, en árabe — para conflictos de pareja, crianza y adolescencia — con más de 15 años de experiencia, para toda familia árabe esté donde esté.",cta_book_wa:"💬 Reserva por WhatsApp",cta_courses:"📚 Ver cursos",hub_title:"¿Cómo puedo ayudarte?",hub_sub:"Elige lo que necesitas — cada sección se abre por separado.",swipe_hint:"↔ Desliza para leer más",close:"✕ Volver"});
+Object.assign(T_EXTRA.ar,{soon_badge:"قريباً",notify_me:"سجّلي اهتمامك"});Object.assign(T_EXTRA.en,{soon_badge:"Coming soon",notify_me:"Register your interest"});Object.assign(T_EXTRA.es,{soon_badge:"Próximamente",notify_me:"Registra tu interés"});
+for (const k in T_EXTRA) Object.assign(T[k], T_EXTRA[k]);
+/* Hub tiles: each opens its section (panel). Add or reorder here. */
+const TILES = [
+  {id:"consult",e:"💬",hl:1,ar:["الاستشارات الأسرية","زوجية · تربوية · مراهقة"],en:["Family counseling","Marriage · parenting · teens"],es:["Consejería familiar","Pareja · crianza · adolescencia"]},
+  {id:"programs",e:"📚",ar:["الدورات والبرامج","أونلاين مباشر عبر زوم"],en:["Courses & programs","Live online on Zoom"],es:["Cursos y programas","En vivo por Zoom"]},
+  {id:"about",e:"🌿",ar:["نبذة عن المستشارة","خبرتي ومؤهلاتي"],en:["About the counselor","Experience & qualifications"],es:["Sobre la consejera","Experiencia y formación"]},
+  {id:"articles",e:"✍️",ar:["مقالات","نصائح من خبرتي"],en:["Articles","Tips from my experience"],es:["Artículos","Consejos de mi experiencia"]},
+  {id:"abroad",e:"✈️",ar:["الأسرة في الغربة","للمبتعثين والمقيمين بالخارج"],en:["Families abroad","Students & families overseas"],es:["Familias en el extranjero","Becados y familias fuera"]},
+  {id:"orgs",e:"🏫",ar:["للجهات والمدارس","برامج مصمّمة لجهتكم"],en:["Organizations & schools","Programs for your team"],es:["Organizaciones y escuelas","Programas a medida"]},
+  {id:"field",e:"📸",ar:["من الميدان","صور من دوراتي ولقاءاتي"],en:["From the field","Photos from my courses"],es:["Desde el terreno","Fotos de mis cursos"]},
+  {id:"?more",e:"🏅",ar:["مسيرتي كاملة","الشهادات والجوائز"],en:["My full journey","Certificates & awards"],es:["Mi trayectoria","Certificados y premios"]}
+];
+function renderHub(){
+  $("#tiles").innerHTML = TILES.map(x=>{const [b,s]=L(x);return `<a class="tile${x.hl?" hl":""}" href="${x.id[0]==="?"?x.id:"#"+x.id}"><span class="ic">${x.e}</span><b>${b}</b><span>${s}</span></a>`}).join("");
+  $$(".panel").forEach(p=>{let bar=p.querySelector(":scope > .panel-bar"); if(!bar){bar=document.createElement("div");bar.className="panel-bar";bar.innerHTML="<b></b><button type='button'></button>";p.prepend(bar);bar.querySelector("button").onclick=closePanel}
+    const tile=TILES.find(x=>x.id===p.id); bar.querySelector("b").textContent = tile?L(tile)[0]:""; bar.querySelector("button").textContent=T[lang].close});
+}
+/* Open a panel from the address (#about, #programs ...); the phone's back button closes it */
+let openedByClick = false;
+function showFromHash(){
+  if (MORE) return;
+  const id = location.hash.slice(1), el = id && document.getElementById(id);
+  $$(".panel.open").forEach(p=>p.classList.remove("open"));
+  if (el && el.classList.contains("panel")){ el.classList.add("open"); el.scrollTop = 0; document.body.classList.add("panel-open"); }
+  else { document.body.classList.remove("panel-open"); if (el) el.scrollIntoView(); }
+}
+function closePanel(){
+  if (openedByClick) history.back();
+  else { history.replaceState(null,"",location.pathname+location.search); showFromHash(); }
+}
+window.addEventListener("hashchange", ()=>{ openedByClick = true; showFromHash() });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && $("#lightbox").hidden && $(".panel.open")) closePanel() });
+/* "Show more" buttons */
+$$(".toggle").forEach(b=>b.onclick=()=>{const box=$("#"+b.dataset.for); const open=box.classList.toggle("showall"); b.textContent = open ? T[lang].show_less : T[lang][b.dataset.t]; if(!open) box.scrollIntoView({behavior:"smooth"})});
+/* On the "more" page, links to main-page sections go back to the main page */
+if (MORE) $$('a[href^="#"]').forEach(a=>{const el=document.getElementById(a.getAttribute("href").slice(1)); if(!el || el.closest('[data-v="main"]')) a.href = "./" + a.getAttribute("href")});
+$("#gallery").onclick = e=>{const f=e.target.closest(".gitem"); if(!f) return; const g=GALLERY[f.dataset.i], lb=$("#lightbox"); lb.querySelector("img").src=g.src; lb.querySelector("p").textContent=L(g); lb.hidden=false};
+$("#lightbox").onclick = e=>{ if(e.target.tagName!=="IMG") $("#lightbox").hidden=true };
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") $("#lightbox").hidden=true });
+$("#langs").onclick = e=>{const b=e.target.closest("button"); if(b){lang=b.dataset.l; render()}};
+$("#burger").onclick = ()=>$("#menu").classList.toggle("open");
+$$("#menu a").forEach(a=>a.onclick=()=>$("#menu").classList.remove("open"));
+render();
+showFromHash();
+</script>
+</body>
+</html>
