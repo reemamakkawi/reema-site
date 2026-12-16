@@ -704,6 +704,7 @@ msg_hello:"Hola Sra. Reema, ",msg_consult:"Hola Sra. Reema, quisiera reservar un
 /* ---------- Render ---------- */
 let lang = "ar";
 try{ lang = localStorage.getItem("rm_lang") || "ar" }catch(e){}
+{ const q = new URLSearchParams(location.search).get("lang"); if (["ar","en","es"].includes(q)) lang = q; } /* shareable link, e.g. ?lang=es */
 const $ = s=>document.querySelector(s), $$ = s=>document.querySelectorAll(s);
 const L = o => o[lang] || o.en;
 const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
