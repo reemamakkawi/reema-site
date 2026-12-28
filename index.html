@@ -234,6 +234,7 @@ body.panel-open{overflow:hidden}
 .vitem{background:#fff;border-radius:16px;padding:18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start}
 .vitem .emoji{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--sage);display:grid;place-items:center;font-size:1.3rem}
 .vitem p{font-size:.92rem;color:var(--ink);line-height:1.6}
+.clips{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;margin-top:44px}.clip{width:min(100%,290px);background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);text-align:center}.clip video{width:100%;aspect-ratio:9/16;display:block;background:#f6ecdf;object-fit:cover}.clip a{display:inline-block;margin:0 16px 20px;font-weight:700;color:var(--primary-dark);text-decoration:underline}.clip b{display:block;padding:16px 16px 0;color:var(--primary-dark);font-size:1.05rem}.clip span{display:block;padding:6px 16px 18px;font-size:.92rem;line-height:1.7}
 .video{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .video iframe,.video video{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
 .video h3{padding:14px 16px;font-size:1.05rem;color:var(--primary-dark)}
@@ -355,6 +356,7 @@ body.panel-open{overflow:hidden}
       <div class="creds" id="creds"></div>
     </div>
   </div>
+  <div class="container"><div class="clips" data-clips="about"></div></div>
 </section>
 
 <!-- CONSULTATIONS -->
@@ -401,6 +403,7 @@ body.panel-open{overflow:hidden}
     <div class="grid3 lim" id="progGrid" data-max="6"></div>
     <div class="center" style="margin-top:22px"><button class="btn btn-ghost toggle" data-for="progGrid" data-t="show_progs">عرض كل البرامج</button></div>
     <p class="note" data-t="prog_note">📅 المواعيد والرسوم تُرسل عند التسجيل عبر واتساب.</p>
+    <div class="clips" data-clips="programs"></div>
     <div class="soon" style="margin-top:34px">
       <div><h3 data-t="soon_title">قريباً: دورات مسجّلة وكتيّبات للأسرة 📚</h3><p data-t="soon_text">تعلّمي في الوقت الذي يناسبك. تواصلي معي ليصلك الخبر أولاً.</p></div>
       <a class="btn btn-light wa" data-msg="msg_soon" data-t="soon_btn">أخبريني عند الإطلاق</a>
@@ -661,6 +664,13 @@ const VOLUN = [
    {yt:"https://www.youtube.com/watch?v=XXXX", ar:"عنوان", en:"Title", es:"Título"}
    {file:"videos/clip1.mp4", ar:"عنوان", en:"Title", es:"Título"} */
 const VIDEOS = [];
+/* Short vertical clips. at = section id, f = file name in videos/ */
+const SEE_POST = {ar:"شاهدوا التغريدة الرسمية",en:"See the official post",es:"Ver la publicación oficial"};
+const CLIPS = [
+  {at:"about",f:"kkf",ar:["ريادة الأعمال الاجتماعية","من مشاركتي في برنامج أثر للإرشاد — مؤسسة الملك خالد"],en:["Social entrepreneurship","My participation in the Athar mentoring program — King Khalid Foundation"],es:["Emprendimiento social","Mi participación en el programa de mentoría Athar — Fundación Rey Khalid"]},
+  {at:"programs",f:"rasheed",link:"https://x.com/alfozan_academy/status/1788179672372584834",ar:["برنامج رشيد للعمل التطوعي المدرسي","من تقديمي للبرنامج في الرياض — أكاديمية الفوزان بجامعة الملك فهد للبترول والمعادن، بالتعاون مع وزارة التعليم"],en:["Rasheed school volunteering program","A program I delivered in Riyadh — Al Fozan Academy at KFUPM, with the Ministry of Education"],es:["Programa Rasheed de voluntariado escolar","Programa que impartí en Riad — Academia Al Fozan de la KFUPM, con el Ministerio de Educación"]},
+  {at:"programs",f:"invest",link:"https://x.com/ncnp_sa/status/1702306202137305126",ar:["ورشة عمل الاستثمار الاجتماعي","مقتطفات من ورشة قدّمتُها في الرياض — المركز الوطني لتنمية القطاع غير الربحي"],en:["Social investment workshop","Moments from a workshop I led in Riyadh — National Center for Non-Profit Sector"],es:["Taller de inversión social","Momentos de un taller que impartí en Riad — Centro Nacional del Sector No Lucrativo"]}
+];
 
 const T_EXTRA = {
 ar:{g_eyebrow:"من الميدان",g_title:"لحظات من دوراتي ولقاءاتي",g_text:"من المملكة إلى نيجيريا وأمريكا — صور حقيقية من برامج قدّمتُها ولقاءات شاركتُ فيها.",t_eyebrow:"قالوا عن دوراتي",t_title:"كلمات أعتز بها",t_text:"رسائل حقيقية من مشاركين وجهات تعاونتُ معها — نُقلت كما وصلتني.",v_eyebrow:"العمل التطوعي",v_title:"العطاء جزء من رسالتي",v_text:"إلى جانب عملي المهني، أؤمن بأن التطوع يصنع الفرق في حياة الأسر والمجتمع.",vd_eyebrow:"مقاطع إثرائية",vd_title:"نصائح قصيرة لأسرة أكثر تفاهماً",nav_field:"من الميدان"},
@@ -811,6 +821,7 @@ function render(){
   $("#vgrid").innerHTML = VOLUN.map(v=>`<div class="vitem"><span class="emoji">${v.e}</span><p>${L(v)}</p></div>`).join("");
   $("#videos").hidden = !VIDEOS.length;
   $("#vidGrid").innerHTML = VIDEOS.map(v=>{const id=(v.yt||"").match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);return `<div class="video">${id?`<iframe src="https://www.youtube.com/embed/${id[1]}" allowfullscreen loading="lazy"></iframe>`:`<video src="${v.file}" controls preload="metadata"></video>`}<h3>${L(v)}</h3></div>`}).join("");
+  $$("[data-clips]").forEach(el=>el.innerHTML = CLIPS.filter(c=>c.at===el.dataset.clips).map(c=>{const [b,s]=L(c);return `<div class="clip"><video src="videos/${c.f}.mp4" poster="videos/${c.f}.jpg" controls playsinline preload="none"></video><b>${b}</b><span>${s}</span>${c.link?`<a href="${c.link}" target="_blank" rel="noopener">${L(SEE_POST)}</a>`:""}</div>`}).join(""));
   renderHub();
   $$(".wa").forEach(a=>{ a.href = waLink(t[a.dataset.msg]||""); a.target="_blank"; a.rel="noopener" });
   try{ localStorage.setItem("rm_lang", lang) }catch(e){}
