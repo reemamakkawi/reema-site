@@ -158,6 +158,16 @@ body:not(.more) [data-v="more"], body.more [data-v="main"]{display:none!importan
 .members{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 .members span{border:1px dashed var(--primary);color:var(--primary);border-radius:999px;padding:6px 16px;font-size:.9rem;font-weight:700}
 
+/* Booklet */
+.bk{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:48px;align-items:center;max-width:960px;margin:0 auto}
+.bk-imgs img,.bk-sample img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:var(--shadow)}
+.bk-txt h2{margin:6px 0 10px}.bk-lead{font-size:1.1rem;color:var(--muted);margin-bottom:18px}
+.bk-list{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:9px}.bk-list li{display:flex;gap:10px;font-weight:700}.bk-list li::before{content:"✓";color:var(--accent);font-weight:800}
+.bk-note{margin-top:12px;color:var(--muted);font-size:.95rem}
+.bk-sample{max-width:380px;margin:52px auto 0;text-align:center}.bk-sample h3{margin-bottom:16px;color:var(--primary-dark)}
+.tile.wide{grid-column:1/-1}
+@media(max-width:760px){.bk{grid-template-columns:minmax(0,1fr);gap:26px}.bk-imgs{max-width:270px;margin:0 auto}.bk .btn{width:100%;justify-content:center}}
+
 /* Soon */
 .soon{background:linear-gradient(120deg,var(--accent),#c99a6b);color:#fff;border-radius:28px;padding:36px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .soon h3{font-size:1.6rem}
@@ -406,7 +416,7 @@ body.panel-open{overflow:hidden}
     <div class="clips" data-clips="programs"></div>
     <div class="soon" style="margin-top:34px">
       <div><h3 data-t="soon_title">قريباً: دورات مسجّلة وكتيّبات للأسرة 📚</h3><p data-t="soon_text">تعلّمي في الوقت الذي يناسبك. تواصلي معي ليصلك الخبر أولاً.</p></div>
-      <a class="btn btn-light wa" data-msg="msg_soon" data-t="soon_btn">أخبريني عند الإطلاق</a>
+      <a class="btn btn-light" href="#booklet" data-t="soon_btn">أخبريني عند الإطلاق</a>
     </div>
   </div>
 </section>
@@ -540,6 +550,25 @@ body.panel-open{overflow:hidden}
 </section>
 
 <div class="lightbox" id="lightbox" hidden><button aria-label="Close">×</button><img alt=""><p></p></div>
+
+<!-- BOOKLET (set BOOK_OPEN to true in the script when sales open) -->
+<section class="panel" id="booklet" data-v="main" data-tt="bk_tab">
+  <div class="container">
+    <div class="bk">
+      <div class="bk-imgs"><img id="bkCover" src="images/booklet-cover.jpg" width="560" height="794" alt="غلاف كتيّب ٧ عبارات بدل الصراخ - ريما مكاوي"></div>
+      <div class="bk-txt">
+        <span class="eyebrow" data-t="bk_eyebrow"></span>
+        <h2 data-t="bk_title"></h2>
+        <p class="bk-lead" data-t="bk_lead"></p>
+        <ul class="bk-list" id="bkList"></ul>
+        <div class="cprice"><span class="pr" id="bkPrice"></span><div><b data-t="bk_ptitle"></b><span data-t="bk_ptext"></span></div></div>
+        <a class="btn btn-primary wa" id="bkBtn"></a>
+        <p class="bk-note" id="bkNote"></p>
+      </div>
+    </div>
+    <div class="bk-sample"><h3 data-t="bk_sample"></h3><img id="bkSample" src="images/booklet-sample.jpg" width="560" height="794" loading="lazy" alt="صفحة العبارة الأولى من الكتيّب"></div>
+  </div>
+</section>
 
 <!-- BOOKING & CANCELLATION POLICY (opens from footer / price links; edit POLICY in the script) -->
 <section class="panel" id="policy" data-v="main" data-tt="pol_title">
@@ -849,6 +878,14 @@ Object.assign(T_EXTRA.ar,{cp_title:"الجلسة أونلاين — مدتها �
 Object.assign(T_EXTRA.en,{cp_title:"Online session — one hour",cp_text:"Includes 3 free follow-up sessions (30 minutes each)",pp1_title:"Course — one session (2 hours)",pp2_title:"Program — 3 hours",pp_per:"Online on Zoom",prog_note:"📅 Dates are shared when you register via WhatsApp."});
 Object.assign(T_EXTRA.es,{cp_title:"Sesión en línea — una hora",cp_text:"Incluye 3 sesiones de seguimiento gratuitas (30 minutos cada una)",pp1_title:"Curso — un encuentro (2 horas)",pp2_title:"Programa — 3 horas",pp_per:"En línea por Zoom",prog_note:"📅 Las fechas se envían al inscribirte por WhatsApp."});
 Object.assign(T_EXTRA.ar,{soon_badge:"قريباً",notify_me:"سجّلي اهتمامك"});Object.assign(T_EXTRA.en,{soon_badge:"Coming soon",notify_me:"Register your interest"});Object.assign(T_EXTRA.es,{soon_badge:"Próximamente",notify_me:"Registra tu interés"});
+/* Booklet page: change BOOK_OPEN to true when sales start */
+const BOOK_OPEN = false;
+/* Booklet prices: Arabic page in riyals, English and Spanish pages in dollars */
+const BOOK_SAR = 25, BOOK_USD = 8;
+const BOOK_LIST = {ar:["٧ عبارات جاهزة لمواقف كل يوم","قاعدة الـ١٠ ثواني قبل ما تتكلمين","عبارة الإصلاح إذا ارتفع الصوت","جدول متابعة لسبعة أيام","معلومات من أبحاث ومصادرها"],en:["7 ready phrases for everyday moments","The 10-second rule before you speak","A phrase to repair and reconnect","A 7-day follow-up chart","Research notes with their sources"],es:["7 frases listas para el día a día","La regla de los 10 segundos antes de hablar","Una frase para reparar y reconectar","Una tabla de seguimiento de 7 días","Datos de investigaciones con sus fuentes"]};
+Object.assign(T_EXTRA.ar,{bk_tab:"كتيّب ٧ عبارات",bk_eyebrow:"أول كتيّب من ريما مكاوي",bk_title:"٧ عبارات بدل الصراخ",bk_lead:"وش تقولين في أول ١٠ ثواني عشان يسمعك أبناؤك بهدوء. عبارات جاهزة تطبّقينها من اليوم.",bk_ptitle:"كتيّب إلكتروني PDF",bk_ptext:"١٤ صفحة · باللغة العربية",bk_sample:"صفحة من داخل الكتيّب",bk_soon:"احجزي نسختك",bk_buy:"أبغى الكتيّب",bk_nsoon:"يصدر قريباً. راسليني واتساب ويوصلك الخبر أول ما ينزل.",bk_nbuy:"تطلبينه واتساب، ويوصلك ملف PDF باسمك بعد الدفع.",msg_booksoon:"السلام عليكم أ. ريما، أرغب بحجز نسختي من كتيّب «٧ عبارات بدل الصراخ».",msg_book:"السلام عليكم أ. ريما، أبغى كتيّب «٧ عبارات بدل الصراخ».",soon_title:"كتيّب «٧ عبارات بدل الصراخ» 📙",soon_text:"عبارات جاهزة تطبّقينها من اليوم.",soon_btn:"شوفي الكتيّب"});
+Object.assign(T_EXTRA.en,{bk_tab:"7 Phrases booklet",bk_eyebrow:"Reema Makkawi's first booklet",bk_title:"7 Phrases Instead of Shouting",bk_lead:"What to say in the first 10 seconds so your children listen calmly. Ready phrases you can use today. Available in Arabic and Spanish.",bk_ptitle:"Digital booklet (PDF)",bk_ptext:"14 pages · in Spanish or Arabic",bk_sample:"A page from the booklet",bk_soon:"Reserve your copy",bk_buy:"I want the booklet",bk_nsoon:"Coming soon. Message me on WhatsApp and you'll be the first to know.",bk_nbuy:"Order on WhatsApp and receive a PDF with your name after payment.",msg_booksoon:"Hello Ms. Reema, I'd like to reserve a copy of your booklet \"7 Phrases Instead of Shouting\".",msg_book:"Hello Ms. Reema, I'd like to order your booklet \"7 Phrases Instead of Shouting\".",soon_title:"Booklet: 7 Phrases Instead of Shouting 📙",soon_text:"Ready phrases you can use today (in Arabic and Spanish).",soon_btn:"See the booklet"});
+Object.assign(T_EXTRA.es,{bk_tab:"Guía de 7 frases",bk_eyebrow:"La primera guía de Reema Makkawi",bk_title:"7 frases en lugar de gritar",bk_lead:"Qué decir en los primeros 10 segundos para que tus hijos te escuchen con calma. Frases listas para usar hoy.",bk_ptitle:"Guía digital (PDF)",bk_ptext:"14 páginas · en español o en árabe",bk_sample:"Una página de la guía",bk_soon:"Reserva tu copia",bk_buy:"Quiero la guía",bk_nsoon:"Muy pronto. Escríbeme por WhatsApp y serás la primera en saberlo.",bk_nbuy:"Pídela por WhatsApp y recibe un PDF con tu nombre después del pago.",msg_booksoon:"Hola Sra. Reema, quisiera reservar una copia de su guía \"7 frases en lugar de gritar\".",msg_book:"Hola Sra. Reema, quisiera pedir su guía \"7 frases en lugar de gritar\".",soon_title:"Guía: 7 frases en lugar de gritar 📙",soon_text:"Frases listas para usar hoy.",soon_btn:"Ver la guía"});
 for (const k in T_EXTRA) Object.assign(T[k], T_EXTRA[k]);
 /* Hub tiles: each opens its section (panel). Add or reorder here. */
 const TILES = [
@@ -859,7 +896,8 @@ const TILES = [
   {id:"abroad",e:"✈️",ar:["الأسرة في الغربة","للمبتعثين والمقيمين بالخارج"],en:["Families abroad","Students & families overseas"],es:["Familias en el extranjero","Becados y familias fuera"]},
   {id:"orgs",e:"🏫",ar:["للجهات والمدارس","برامج مصمّمة لجهتكم"],en:["Organizations & schools","Programs for your team"],es:["Organizaciones y escuelas","Programas a medida"]},
   {id:"field",e:"📸",ar:["من الميدان","صور من دوراتي ولقاءاتي"],en:["From the field","Photos from my courses"],es:["Desde el terreno","Fotos de mis cursos"]},
-  {id:"?more",e:"🏅",ar:["مسيرتي كاملة","الشهادات والجوائز"],en:["My full journey","Certificates & awards"],es:["Mi trayectoria","Certificados y premios"]}
+  {id:"?more",e:"🏅",ar:["مسيرتي كاملة","الشهادات والجوائز"],en:["My full journey","Certificates & awards"],es:["Mi trayectoria","Certificados y premios"]},
+  {id:"booklet",e:"📙",w:1,ar:["كتيّب «٧ عبارات بدل الصراخ»","جديد: عبارات جاهزة تطبّقينها من اليوم"],en:["Booklet: 7 Phrases Instead of Shouting","New: ready phrases you can use today"],es:["Guía: 7 frases en lugar de gritar","Nuevo: frases listas para usar hoy"]}
 ];
 /* Booking & cancellation policy — edit wording here */
 const POLICY = [
@@ -874,8 +912,13 @@ const POLICY = [
 Object.assign(T_EXTRA.ar,{pol_eyebrow:"قبل الحجز",pol_title:"سياسة الحجز والإلغاء",pol_link:"📄 سياسة الحجز والإلغاء"});Object.assign(T_EXTRA.en,{pol_eyebrow:"Before you book",pol_title:"Booking & cancellation policy",pol_link:"📄 Booking & cancellation policy"});Object.assign(T_EXTRA.es,{pol_eyebrow:"Antes de reservar",pol_title:"Política de reserva y cancelación",pol_link:"📄 Política de reserva y cancelación"});
 for (const k in T_EXTRA) Object.assign(T[k], T_EXTRA[k]);
 function renderHub(){
+  $("#bkList").innerHTML = BOOK_LIST[lang].map(x=>`<li>${x}</li>`).join("");
+  const bk=$("#bkBtn"); bk.textContent=T[lang][BOOK_OPEN?"bk_buy":"bk_soon"]; bk.dataset.msg=BOOK_OPEN?"msg_book":"msg_booksoon"; bk.href=waLink(T[lang][bk.dataset.msg]); bk.target="_blank"; bk.rel="noopener";
+  $("#bkPrice").innerHTML = lang==="ar" ? `<b>${BOOK_SAR}</b> <small>${T[lang].sar}</small>` : `<b dir="ltr">$${BOOK_USD}</b>`;
+  $("#bkCover").src = `images/booklet-cover${lang==="ar"?"":"-es"}.jpg`; $("#bkSample").src = `images/booklet-sample${lang==="ar"?"":"-es"}.jpg`;
+  $("#bkNote").textContent=T[lang][BOOK_OPEN?"bk_nbuy":"bk_nsoon"];
   $("#policyList").innerHTML = POLICY.map(x=>{const [b,s]=L(x);return `<div class="pol"><span class="emoji">${x.e}</span><div><b>${b}</b><p>${s}</p></div></div>`}).join("");
-  $("#tiles").innerHTML = TILES.map(x=>{const [b,s]=L(x);return `<a class="tile${x.hl?" hl":""}" href="${x.id[0]==="?"?x.id:"#"+x.id}"><span class="ic">${x.e}</span><b>${b}</b><span>${s}</span></a>`}).join("");
+  $("#tiles").innerHTML = TILES.map(x=>{const [b,s]=L(x);return `<a class="tile${x.hl?" hl":""}${x.w?" wide":""}" href="${x.id[0]==="?"?x.id:"#"+x.id}"><span class="ic">${x.e}</span><b>${b}</b><span>${s}</span></a>`}).join("");
   $$(".panel").forEach(p=>{let bar=p.querySelector(":scope > .panel-bar"); if(!bar){bar=document.createElement("div");bar.className="panel-bar";bar.innerHTML="<b></b><button type='button'></button>";p.prepend(bar);bar.querySelector("button").onclick=closePanel}
     const tile=TILES.find(x=>x.id===p.id); bar.querySelector("b").textContent = tile?L(tile)[0]:(p.dataset.tt?T[lang][p.dataset.tt]:""); bar.querySelector("button").textContent=T[lang].close});
 }
